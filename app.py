@@ -4,12 +4,12 @@ import pandas as pd
 import streamlit as st
 import pymupdf as fitz
 from extract import SOURCES,CPUS,LANGS,run,render_page
-from review import (DATA,PASSES,MARKS,manual,current_digest,load,save,read_json,update_page,checks,validate_page,approve,coverage,publish_all,publication_valid,invalidate_publication,clear_source_cache,set_ignored,ignored_pages)
+from review import (DATA,PASSES,MARKS,manual,current_digest,load,save,read_json,update_page,checks,validate_page,approve,coverage,publish_all,publication_valid,invalidate_publication,clear_source_cache,set_ignored,ignored_pages,edition_publication_valid,publish_edition)
 from search import ranked,exact_command
 from queries import parse_mnemonics,batch_results,citation,row_boxes,table_columns,MISSING,cpu_delta_rows
 from readiness import readiness_rows,readiness_summary,next_unfinished,STATUS_ORDER
 
-APP_VERSION='1.5.0'
+APP_VERSION='1.6.0'
 
 st.set_page_config(page_title='SIMATIC | Instruction Atlas',page_icon='⚙️',layout='wide')
 st.markdown('''<style>
@@ -27,8 +27,8 @@ def secondary_text(path,digest,p):
 def read_csv_rows(path,mtime):
     return pd.read_csv(path,dtype=str,keep_default_na=False,encoding='utf-8-sig').to_dict('records')
 
-def final_data():
-    p=DATA/'instructions_all.csv'
+def verified_rows(ed):
+    p=DATA/f'instructions_{ed}.csv'
     return read_csv_rows(str(p),p.stat().st_mtime_ns) if p.exists() else []
 
 @st.cache_data(show_spinner=False)
@@ -65,13 +65,19 @@ def audit_data(ed,digest):
 
 def state_token():
     paths=[DATA/'publication.json',DATA/'instructions_all.csv']
-    for ed in SOURCES:paths+=[DATA/f'review_{ed}.json',DATA/f'audit_{ed}.json',DATA/f'instructions_{ed}.csv',manual(ed)]
+    for ed in SOURCES:paths+=[DATA/f'review_{ed}.json',DATA/f'audit_{ed}.json',DATA/f'publication_{ed}.json',DATA/f'instructions_{ed}.csv',manual(ed)]
     return tuple((str(p),p.stat().st_mtime_ns,p.stat().st_size) if p.exists() else (str(p),0,0) for p in paths)
 
 @st.cache_data(show_spinner=False)
 def publication_state(token): return publication_valid()
 
 def current_publication(): return publication_state(state_token())
+
+@st.cache_data(show_spinner=False)
+def verified_state(token):
+    return tuple(ed for ed in SOURCES if edition_publication_valid(ed))
+
+def current_verified(): return set(verified_state(state_token()))
 
 @st.cache_data(show_spinner=False)
 def load_state(ed,digest,review_mtime): return load(ed)
@@ -114,6 +120,7 @@ def source_status_rows():
     for ed,s in SOURCES.items():
         status=manual_status(ed); digest=current_digest(ed); good,total=coverage(ed,current_state(ed))
         out.append({'edition':ed,'reference':s['title'],'file':manual(ed).name,'valid':status['valid'],
+                    'verified':edition_publication_valid(ed),
                     'pdf':'✓' if status['valid'] else ('missing' if not status['present'] else 'invalid'),
                     'pages':status['pages'],'draft rows':draft_count(ed,digest),'3/3 pages':f'{len(good)}/{total}','good':len(good),'total':total})
     return out
@@ -152,10 +159,11 @@ with st.sidebar:
     st.header('Instruction Atlas')
     page=st.radio('Workspace',['Instruction explorer','Batch compatibility check','CPU migration check','Compare versions','Import & 3-pass review','Manual library'],label_visibility='collapsed')
     if page in ('Instruction explorer','Batch compatibility check','CPU migration check','Compare versions'):
-        published=current_publication()
-        if published:st.success('Verified 3/3 release loaded.')
+        verified=current_verified();published=len(verified)==len(SOURCES)
+        if published:st.success('All editions verified.')
+        elif verified:st.warning('Mixed mode — verified: '+', '.join(sorted(verified))+'; other editions draft.')
         else:st.warning('Draft mode — no verified release.')
-    else:published=False
+    else:verified=set();published=False
     ed=st.selectbox('Reference edition',list(SOURCES),format_func=lambda x:SOURCES[x]['title'])
     src=SOURCES[ed]
     st.caption(f"STEP 7 {src['tia']} | S7-1200 FW {src['s7_1200_fw']} | S7-1500 FW {src['s7_1500_fw']}")
@@ -179,11 +187,13 @@ if page=='Manual library':
 if page in ['Instruction explorer','Batch compatibility check','CPU migration check','Compare versions']:
     if published:
         st.success('3/3 review recorded for every source page. Local PDF, review and CSV fingerprints match.')
-        rows=final_data()
+    elif verified:
+        st.warning('PARTIAL VERIFIED RELEASE — verified: '+', '.join(sorted(verified))+'; other editions are DRAFT. Do not mix verified and draft evidence without checking the Verification column.')
     else:
         st.error('DRAFT DATA — no verified release exists. Every row below is an unverified extraction; do not use it for engineering decisions.')
         st.caption('Draft rows are shown automatically. Complete Import & 3-pass review → Review readiness to publish a verified release.')
-        rows=[r for key in SOURCES for r in draft_data(key)]
+    rows=[]
+    for key in SOURCES:rows+=verified_rows(key) if key in verified else draft_data(key)
     if not rows:st.info('No extracted rows yet. Add the original PDFs and run extraction in Import & 3-pass review.');st.stop()
     if page=='Instruction explorer':
         st.subheader('Find an instruction')
@@ -201,7 +211,8 @@ if page in ['Instruction explorer','Batch compatibility check','CPU migration ch
         cols=['edition','review','description','group',*(CPUS if cpu=='All' else [cpu]),*LANGS,'introduced_tia','notes','page','match']
         if found:
             show_table(found,cols)
-            if published:st.download_button('Export matching verified rows',csv_bytes(pd.DataFrame(found)),'filtered_instructions.csv','text/csv')
+            verified_found=[r for r in found if r.get('edition') in verified]
+            if verified_found:st.download_button('Export matching verified rows',csv_bytes(pd.DataFrame(verified_found)),'filtered_instructions.csv','text/csv')
             # List indices rather than assuming candidate IDs are unique after manual edits.
             k=st.selectbox('Inspect source row',range(len(found)),format_func=lambda i:f"{found[i]['edition']} · p{found[i]['page']} · {found[i]['description'][:95]}")
             r=found[k]; s=SOURCES[r['edition']];p=int(r['page']); st.link_button(f'Original PDF page {p}',s['url']+f'#page={p}');st.write(r['notes'] or 'No row notes recorded.')
@@ -264,13 +275,13 @@ if page in ['Instruction explorer','Batch compatibility check','CPU migration ch
             allmatches+=m
             if m:
                 for r in m:out.append(dict(r,reference_tia=s['tia'],reference_s7_1200_fw=s['s7_1200_fw'],reference_s7_1500_fw=s['s7_1500_fw'],reference_g2_fw=s['g2_fw']))
-            else:out.append(dict(edition=key,review='—',description='Not listed in reviewed edition' if published else 'Not found in incomplete draft',reference_tia=s['tia']))
+            else:out.append(dict(edition=key,review='—',description='Not listed in reviewed edition' if key in verified else 'Not found in incomplete draft',reference_tia=s['tia']))
         show_table(out,['edition','review','reference_tia','description',*CPUS,'SCL','introduced_tia','introduced_s7_1200_fw','introduced_s7_1500_fw','introduced_g2_fw','version_evidence','notes','page'])
         for cpu in CPUS:
             present=[r for r in allmatches if r.get(cpu) in {'✓','(✓)','☑','1500 only','T only'}]
             if present:
                 earliest=min(present,key=lambda r:r['edition']); s=SOURCES[earliest['edition']]
-                st.write(f"**{cpu}:** earliest {'reviewed' if published else 'draft'} positive source marker {earliest['edition']} ({s['tia']} reference), {earliest[cpu]}. Exact introduction requires explicit evidence.")
+                st.write(f"**{cpu}:** earliest {'reviewed' if earliest['edition'] in verified else 'draft'} positive source marker {earliest['edition']} ({s['tia']} reference), {earliest[cpu]}. Exact introduction requires explicit evidence.")
         st.caption('2017 covers V15 baseline, 2021 V17, 2022 V18 and 2025 V20. These are snapshots; intermediate versions are not inferred. 2025 shared S7-1500/G2 markers must be interpreted using source notes; independent G2 support is not assumed.')
         if published:st.download_button('Export verified comparison',csv_bytes(pd.DataFrame(out)),'comparison.csv','text/csv')
     st.stop()
@@ -278,11 +289,18 @@ if page in ['Instruction explorer','Batch compatibility check','CPU migration ch
 st.subheader('Three-pass source review')
 status=source_status_rows()
 with st.expander('Source import status',expanded=True):
-    view=pd.DataFrame([{'edition · file':f"{r['edition']} · {r['file']}",'pdf':r['pdf'],'pages':r['pages'],'draft rows':r['draft rows'],'3/3 pages':r['3/3 pages']} for r in status])
+    view=pd.DataFrame([{'edition · file':f"{r['edition']} · {r['file']} · {'VERIFIED' if r['verified'] else 'DRAFT'}",'pdf':r['pdf'],'pages':r['pages'],'draft rows':r['draft rows'],'3/3 pages':r['3/3 pages']} for r in status])
     st.table(view)
     missing=[r['edition'] for r in status if not r['valid']]
     if missing:st.warning('Source PDFs missing or invalid: '+', '.join(missing)+'. Upload them below.')
     else:st.success('All four source PDFs are installed and validated.')
+    ready=[r for r in status if r['good']==r['total'] and not r['verified']]
+    if ready:
+        st.caption('Ready to publish as verified:')
+        for r in ready:
+            if st.button(f"Publish verified {r['edition']}",key='pub'+r['edition']):
+                try:publish_edition(r['edition']);st.success(f"{r['edition']} verified CSV published.");st.rerun()
+                except Exception as e:st.error(str(e))
     st.caption('Source PDFs are local snapshots in manuals/. Nothing is downloaded from Siemens. Replacing a PDF changes its SHA-256 and invalidates review/publication.')
     if st.button('Revalidate local PDFs / clear caches'):
         clear_source_cache(); st.cache_data.clear(); st.rerun()
@@ -293,7 +311,9 @@ if st.button('Publish all final CSVs',type='primary',disabled=allgood!=alltotal)
     except Exception as e:st.error(str(e))
 if current_publication():
     st.download_button('Download complete verified CSV',(DATA/'instructions_all.csv').read_bytes(),'instructions_all.csv','text/csv')
-    for key in SOURCES:st.download_button('Download '+key,(DATA/f'instructions_{key}.csv').read_bytes(),f'instructions_{key}.csv','text/csv',key='download'+key)
+for key in SOURCES:
+    if edition_publication_valid(key):
+        st.download_button('Download verified '+key,(DATA/f'instructions_{key}.csv').read_bytes(),f'instructions_{key}.csv','text/csv',key='download'+key)
 states={key:current_state(key) for key in SOURCES}
 readiness=current_readiness()
 summary=readiness_summary(readiness)
@@ -322,8 +342,9 @@ with st.expander('Pages without instruction tables (auto-detect)',expanded=False
                     try:set_ignored(states[ed2],ed2,[p],'Auto-detected: page has no extracted instruction/data-type rows; excluded from 3-pass review.')
                     except ValueError as e:st.error(str(e))
                     touched.add(ed2)
-                for ed2 in touched:save(ed2,states[ed2])
-                invalidate_publication();st.rerun()
+                for ed2 in touched:
+                    save(ed2,states[ed2]);invalidate_publication(ed2)
+                st.rerun()
     else:st.success('No zero-row pages remain in the review queue.')
 audit_report=read_json(DATA/'audit_report.json',{})
 st.subheader('Machine audit')
@@ -349,7 +370,7 @@ if not path.exists():
         try:
             with fitz.open(stream=b,filetype='pdf') as d:
                 if len(d)!=src['pages'] or ed[5:]+'/'+ed[:4] not in ''.join(d[0].get_text().split()):raise ValueError('Wrong PDF edition or page count.')
-            path.write_bytes(b);invalidate_publication();st.rerun()
+            path.write_bytes(b);invalidate_publication(ed);st.rerun()
         except Exception as e:st.error(str(e))
     st.stop()
 digest=current_digest(ed);st.caption('PDF SHA-256: '+digest)
@@ -396,7 +417,7 @@ if saved:
     records=edit.fillna('').astype(str).to_dict('records')
     # Drop fully empty grid placeholders, but never silently remove partially filled rows.
     records=[r for r in records if any(v.strip() for v in r.values())]
-    new=update_page(state,ed,page_no,records,cls,notes);save(ed,state);invalidate_publication();st.rerun()
+    new=update_page(state,ed,page_no,records,cls,notes);save(ed,state);invalidate_publication(ed);st.rerun()
 if old and old.get('ignored'):
     st.info('This page is marked out of scope (no extracted instruction/data-type rows). It does not need three passes. Save corrections above to return it to the normal review flow.')
 elif old:
@@ -415,7 +436,7 @@ elif old:
             if not agree:st.error('Perform and confirm the independent comparison first.')
             else:
                 try:
-                    approve(state,ed,page_no,len(done)+1,reviewer);save(ed,state);invalidate_publication()
+                    approve(state,ed,page_no,len(done)+1,reviewer);save(ed,state);invalidate_publication(ed)
                     if len(checks(state['pages'][str(page_no)]))==3:
                         nxt=next_unfinished(ed,state,page_no)
                         if nxt:st.session_state['jump'+ed]=nxt

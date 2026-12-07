@@ -7,10 +7,10 @@ venv/
 # Local secrets
 .streamlit/secrets.toml
 
-# Generated Atlas state and exports
-data/*.json
-data/*.csv
+# Atlas data is tracked because the deployed web app loads it from the repo.
+# Only temporary/interrupted files are ignored.
 data/*.tmp
+data/*.bak
 
 # Siemens source PDFs and derived Markdown are local snapshots, not redistributed
 manuals/*.pdf

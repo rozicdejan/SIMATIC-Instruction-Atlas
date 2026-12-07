@@ -51,6 +51,16 @@ class ReviewTests(unittest.TestCase):
         self.page()
         with self.assertRaises(ValueError):review.set_ignored(self.state,'test',[1],'x')
 
+    def test_publish_single_edition(self):
+        for p in (1,2):
+            self.page(p)
+            for n in (1,2,3):review.approve(self.state,'test',p,n,'Tester')
+        review.save('test',self.state)
+        review.publish_edition('test')
+        self.assertTrue(review.edition_publication_valid('test'))
+        review.invalidate_publication('test')
+        self.assertFalse(review.edition_publication_valid('test'))
+
     def test_ignored_page_publishes_without_three_passes(self):
         review.update_page(self.state,'test',1,[],'No relevant tables','No table')
         review.set_ignored(self.state,'test',[1],'No table')

@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.6.0 — 2026-12-07
+
+- Added **per-edition verified publication**: each edition gets its own manifest
+  and CSV, and the app can show verified and draft editions together.
+- Added **Mixed mode** banner and per-edition verified badges/downloads.
+- Editing one edition now invalidates only that edition's verified release plus
+  the combined release; other verified editions remain usable.
+- Full publication also writes per-edition manifests.
+- Added per-edition publication tests; test suite is now 51 tests.
+
 ## 1.5.0 — 2026-12-07
 
 - Added **CPU migration check**: compare a source and target CPU and list rows

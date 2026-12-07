@@ -30,8 +30,10 @@ changes its SHA-256 and invalidates draft rows, review state and publication.
 - **Manual library** — local file validation (page count and cover date).
 
 Draft data is always labelled `DRAFT`; a verified release is used automatically
-once all pages pass the three recorded reviews. Use **Revalidate local PDFs /
-clear caches** after replacing a manual.
+once all pages pass the three recorded reviews. Editions can be verified and
+published individually, so a fully reviewed 2025 edition can be used while
+older editions remain draft. Use **Revalidate local PDFs / clear caches** after
+replacing a manual.
 
 ## Machine audit
 

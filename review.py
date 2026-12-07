@@ -165,7 +165,9 @@ def publish_all():
         if not rows: raise ValueError('No reviewed rows for '+ed)
         path=DATA/f'instructions_{ed}.csv'; write_csv(path,rows,FIELDS+EXTRA)
         manifest['files'][path.name]=sha(path)
-        manifest['editions'][ed]={'source_sha256':current_digest(ed),'review_sha256':canonical(load(ed)),'rows':len(rows),'pages':SOURCES[ed]['pages'],'ignored_pages':ignored_pages(ed)}
+        rec={'edition':ed,'source_sha256':current_digest(ed),'review_sha256':canonical(load(ed)),'rows':len(rows),'pages':SOURCES[ed]['pages'],'ignored_pages':ignored_pages(ed),'file':path.name,'file_sha256':sha(path)}
+        manifest['editions'][ed]=rec
+        atomic_json(DATA/f'publication_{ed}.json',rec)
     path=DATA/'instructions_all.csv'; write_csv(path,combined,FIELDS+EXTRA); manifest['files'][path.name]=sha(path)
     atomic_json(DATA/'publication.json',manifest)
     return path
@@ -180,6 +182,35 @@ def publication_valid():
     if set(m.get('files',{}))!=required: return False
     return all((DATA/n).exists() and sha(DATA/n)==v for n,v in m['files'].items())
 
-def invalidate_publication():
-    for n in ['publication.json','instructions_all.csv',*(f'instructions_{ed}.csv' for ed in SOURCES)]:
+def edition_publication_valid(ed):
+    if publication_valid():
+        return True
+    m=read_json(DATA/f'publication_{ed}.json',{})
+    if not m or m.get('edition')!=ed: return False
+    good,total=coverage(ed)
+    if len(good)!=total: return False
+    if m.get('source_sha256')!=current_digest(ed): return False
+    if m.get('review_sha256')!=canonical(load(ed)): return False
+    path=DATA/f'instructions_{ed}.csv'
+    return path.exists() and sha(path)==m.get('file_sha256')
+
+def publish_edition(ed):
+    good,total=coverage(ed)
+    if len(good)!=total: raise ValueError(f'Publication blocked; {ed} has {len(good)}/{total} pages with 3 passes.')
+    rows=released_rows(ed)
+    if not rows: raise ValueError('No reviewed rows for '+ed)
+    path=DATA/f'instructions_{ed}.csv'; write_csv(path,rows,FIELDS+EXTRA)
+    manifest={'edition':ed,'source_sha256':current_digest(ed),'review_sha256':canonical(load(ed)),
+              'rows':len(rows),'pages':SOURCES[ed]['pages'],'ignored_pages':ignored_pages(ed),
+              'file':path.name,'file_sha256':sha(path)}
+    atomic_json(DATA/f'publication_{ed}.json',manifest)
+    return path
+
+def invalidate_publication(ed=None):
+    names=['publication.json','instructions_all.csv']
+    if ed:
+        names += [f'publication_{ed}.json',f'instructions_{ed}.csv']
+    else:
+        names += [f'publication_{e}.json' for e in SOURCES]+[f'instructions_{e}.csv' for e in SOURCES]
+    for n in names:
         (DATA/n).unlink(missing_ok=True)
