@@ -8,6 +8,10 @@ font="sans serif"
 [server]
 headless=true
 address="127.0.0.1"
+# Streamlit Cloud can race while reloading local modules after a git pull.
+# Keep the deployed app stable; for local auto-reload use:
+# streamlit run app.py --server.fileWatcherType=auto
+fileWatcherType="none"
 [client]
 toolbarMode="minimal"
 [browser]

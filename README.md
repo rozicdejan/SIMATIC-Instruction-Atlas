@@ -29,6 +29,14 @@ Draft data is always labelled `DRAFT`; a verified release is used automatically
 once all pages pass the three recorded reviews. Use **Revalidate local PDFs /
 clear caches** after replacing a manual.
 
+## Streamlit Cloud
+
+If a deployment shows `KeyError: 'review'` immediately after a git push, reboot
+the app. This is a Streamlit module-reload race during “Pulling code changes”,
+not a data or review error. The server file watcher is disabled in
+`.streamlit/config.toml` to reduce this; local auto-reload can be enabled with
+`streamlit run app.py --server.fileWatcherType=auto`.
+
 ## Commands
 
 - `python export_markdown.py draft` — raw draft Markdown per PDF page, with two native text extractions, detected table geometry and JSON glyph/colour evidence. No guessed CPU assignments. Not for production decisions.
