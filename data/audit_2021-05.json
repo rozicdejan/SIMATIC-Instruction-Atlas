@@ -1,0 +1,946 @@
+[
+  {
+    "edition": "2021-05",
+    "page": 1,
+    "rows": 0,
+    "status": "front matter / review scope",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": "Not an instruction table; inspect if required."
+  },
+  {
+    "edition": "2021-05",
+    "page": 2,
+    "rows": 0,
+    "status": "front matter / review scope",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": "Not an instruction table; inspect if required."
+  },
+  {
+    "edition": "2021-05",
+    "page": 3,
+    "rows": 0,
+    "status": "front matter / review scope",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": "Not an instruction table; inspect if required."
+  },
+  {
+    "edition": "2021-05",
+    "page": 4,
+    "rows": 0,
+    "status": "front matter / review scope",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": "Not an instruction table; inspect if required."
+  },
+  {
+    "edition": "2021-05",
+    "page": 5,
+    "rows": 0,
+    "status": "front matter / review scope",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": "Not an instruction table; inspect if required."
+  },
+  {
+    "edition": "2021-05",
+    "page": 6,
+    "rows": 0,
+    "status": "front matter / review scope",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": "Not an instruction table; inspect if required."
+  },
+  {
+    "edition": "2021-05",
+    "page": 7,
+    "rows": 0,
+    "status": "front matter / review scope",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": "Not an instruction table; inspect if required."
+  },
+  {
+    "edition": "2021-05",
+    "page": 8,
+    "rows": 0,
+    "status": "front matter / review scope",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": "Not an instruction table; inspect if required."
+  },
+  {
+    "edition": "2021-05",
+    "page": 9,
+    "rows": 0,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": "Shared S7-300/400 data type marks: manual review required; no guessed CPU mapping; No instruction/data-type rows recognised; inspect full page (appendix, nonstandard layout or extraction failure)."
+  },
+  {
+    "edition": "2021-05",
+    "page": 10,
+    "rows": 0,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": "Shared S7-300/400 data type marks: manual review required; no guessed CPU mapping; No instruction/data-type rows recognised; inspect full page (appendix, nonstandard layout or extraction failure)."
+  },
+  {
+    "edition": "2021-05",
+    "page": 11,
+    "rows": 0,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": "Shared S7-300/400 data type marks: manual review required; no guessed CPU mapping; No instruction/data-type rows recognised; inspect full page (appendix, nonstandard layout or extraction failure)."
+  },
+  {
+    "edition": "2021-05",
+    "page": 12,
+    "rows": 0,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": "Shared S7-300/400 data type marks: manual review required; no guessed CPU mapping; No instruction/data-type rows recognised; inspect full page (appendix, nonstandard layout or extraction failure)."
+  },
+  {
+    "edition": "2021-05",
+    "page": 13,
+    "rows": 0,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": "Shared S7-300/400 data type marks: manual review required; no guessed CPU mapping; Shared S7-300/400 data type marks: manual review required; no guessed CPU mapping; No instruction/data-type rows recognised; inspect full page (appendix, nonstandard layout or extraction failure)."
+  },
+  {
+    "edition": "2021-05",
+    "page": 14,
+    "rows": 0,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": "Shared S7-300/400 data type marks: manual review required; no guessed CPU mapping; No instruction/data-type rows recognised; inspect full page (appendix, nonstandard layout or extraction failure)."
+  },
+  {
+    "edition": "2021-05",
+    "page": 15,
+    "rows": 4,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": ""
+  },
+  {
+    "edition": "2021-05",
+    "page": 16,
+    "rows": 12,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": ""
+  },
+  {
+    "edition": "2021-05",
+    "page": 17,
+    "rows": 11,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": ""
+  },
+  {
+    "edition": "2021-05",
+    "page": 18,
+    "rows": 8,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": ""
+  },
+  {
+    "edition": "2021-05",
+    "page": 19,
+    "rows": 8,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": ""
+  },
+  {
+    "edition": "2021-05",
+    "page": 20,
+    "rows": 13,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": ""
+  },
+  {
+    "edition": "2021-05",
+    "page": 21,
+    "rows": 12,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": ""
+  },
+  {
+    "edition": "2021-05",
+    "page": 22,
+    "rows": 13,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": ""
+  },
+  {
+    "edition": "2021-05",
+    "page": 23,
+    "rows": 12,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": ""
+  },
+  {
+    "edition": "2021-05",
+    "page": 24,
+    "rows": 6,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": ""
+  },
+  {
+    "edition": "2021-05",
+    "page": 25,
+    "rows": 8,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": ""
+  },
+  {
+    "edition": "2021-05",
+    "page": 26,
+    "rows": 15,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": ""
+  },
+  {
+    "edition": "2021-05",
+    "page": 27,
+    "rows": 12,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": ""
+  },
+  {
+    "edition": "2021-05",
+    "page": 28,
+    "rows": 8,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": ""
+  },
+  {
+    "edition": "2021-05",
+    "page": 29,
+    "rows": 7,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": ""
+  },
+  {
+    "edition": "2021-05",
+    "page": 30,
+    "rows": 11,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": ""
+  },
+  {
+    "edition": "2021-05",
+    "page": 31,
+    "rows": 8,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": ""
+  },
+  {
+    "edition": "2021-05",
+    "page": 32,
+    "rows": 9,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": ""
+  },
+  {
+    "edition": "2021-05",
+    "page": 33,
+    "rows": 8,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": ""
+  },
+  {
+    "edition": "2021-05",
+    "page": 34,
+    "rows": 9,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": ""
+  },
+  {
+    "edition": "2021-05",
+    "page": 35,
+    "rows": 6,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": ""
+  },
+  {
+    "edition": "2021-05",
+    "page": 36,
+    "rows": 8,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": ""
+  },
+  {
+    "edition": "2021-05",
+    "page": 37,
+    "rows": 12,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": ""
+  },
+  {
+    "edition": "2021-05",
+    "page": 38,
+    "rows": 13,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": ""
+  },
+  {
+    "edition": "2021-05",
+    "page": 39,
+    "rows": 10,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": ""
+  },
+  {
+    "edition": "2021-05",
+    "page": 40,
+    "rows": 12,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": ""
+  },
+  {
+    "edition": "2021-05",
+    "page": 41,
+    "rows": 11,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": ""
+  },
+  {
+    "edition": "2021-05",
+    "page": 42,
+    "rows": 11,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": ""
+  },
+  {
+    "edition": "2021-05",
+    "page": 43,
+    "rows": 12,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": ""
+  },
+  {
+    "edition": "2021-05",
+    "page": 44,
+    "rows": 14,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": ""
+  },
+  {
+    "edition": "2021-05",
+    "page": 45,
+    "rows": 15,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": ""
+  },
+  {
+    "edition": "2021-05",
+    "page": 46,
+    "rows": 9,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": ""
+  },
+  {
+    "edition": "2021-05",
+    "page": 47,
+    "rows": 6,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": ""
+  },
+  {
+    "edition": "2021-05",
+    "page": 48,
+    "rows": 12,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": ""
+  },
+  {
+    "edition": "2021-05",
+    "page": 49,
+    "rows": 11,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": ""
+  },
+  {
+    "edition": "2021-05",
+    "page": 50,
+    "rows": 14,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": ""
+  },
+  {
+    "edition": "2021-05",
+    "page": 51,
+    "rows": 6,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": ""
+  },
+  {
+    "edition": "2021-05",
+    "page": 52,
+    "rows": 11,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": ""
+  },
+  {
+    "edition": "2021-05",
+    "page": 53,
+    "rows": 8,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": ""
+  },
+  {
+    "edition": "2021-05",
+    "page": 54,
+    "rows": 10,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": ""
+  },
+  {
+    "edition": "2021-05",
+    "page": 55,
+    "rows": 10,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": ""
+  },
+  {
+    "edition": "2021-05",
+    "page": 56,
+    "rows": 10,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": ""
+  },
+  {
+    "edition": "2021-05",
+    "page": 57,
+    "rows": 9,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": ""
+  },
+  {
+    "edition": "2021-05",
+    "page": 58,
+    "rows": 11,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": ""
+  },
+  {
+    "edition": "2021-05",
+    "page": 59,
+    "rows": 12,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": ""
+  },
+  {
+    "edition": "2021-05",
+    "page": 60,
+    "rows": 13,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": ""
+  },
+  {
+    "edition": "2021-05",
+    "page": 61,
+    "rows": 13,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": ""
+  },
+  {
+    "edition": "2021-05",
+    "page": 62,
+    "rows": 10,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": ""
+  },
+  {
+    "edition": "2021-05",
+    "page": 63,
+    "rows": 12,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": ""
+  },
+  {
+    "edition": "2021-05",
+    "page": 64,
+    "rows": 12,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": ""
+  },
+  {
+    "edition": "2021-05",
+    "page": 65,
+    "rows": 6,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": ""
+  },
+  {
+    "edition": "2021-05",
+    "page": 66,
+    "rows": 4,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": ""
+  },
+  {
+    "edition": "2021-05",
+    "page": 67,
+    "rows": 2,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": ""
+  },
+  {
+    "edition": "2021-05",
+    "page": 68,
+    "rows": 2,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": ""
+  },
+  {
+    "edition": "2021-05",
+    "page": 69,
+    "rows": 4,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": ""
+  },
+  {
+    "edition": "2021-05",
+    "page": 70,
+    "rows": 7,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": ""
+  },
+  {
+    "edition": "2021-05",
+    "page": 71,
+    "rows": 9,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": ""
+  },
+  {
+    "edition": "2021-05",
+    "page": 72,
+    "rows": 3,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": ""
+  },
+  {
+    "edition": "2021-05",
+    "page": 73,
+    "rows": 14,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": ""
+  },
+  {
+    "edition": "2021-05",
+    "page": 74,
+    "rows": 7,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": ""
+  },
+  {
+    "edition": "2021-05",
+    "page": 75,
+    "rows": 7,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": ""
+  },
+  {
+    "edition": "2021-05",
+    "page": 76,
+    "rows": 8,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": ""
+  },
+  {
+    "edition": "2021-05",
+    "page": 77,
+    "rows": 7,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": ""
+  },
+  {
+    "edition": "2021-05",
+    "page": 78,
+    "rows": 10,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": ""
+  },
+  {
+    "edition": "2021-05",
+    "page": 79,
+    "rows": 5,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": ""
+  },
+  {
+    "edition": "2021-05",
+    "page": 80,
+    "rows": 7,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": ""
+  },
+  {
+    "edition": "2021-05",
+    "page": 81,
+    "rows": 10,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": ""
+  },
+  {
+    "edition": "2021-05",
+    "page": 82,
+    "rows": 1,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": ""
+  },
+  {
+    "edition": "2021-05",
+    "page": 83,
+    "rows": 0,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": "No instruction/data-type rows recognised; inspect full page (appendix, nonstandard layout or extraction failure)."
+  },
+  {
+    "edition": "2021-05",
+    "page": 84,
+    "rows": 0,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": "No instruction/data-type rows recognised; inspect full page (appendix, nonstandard layout or extraction failure)."
+  },
+  {
+    "edition": "2021-05",
+    "page": 85,
+    "rows": 0,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": "No instruction/data-type rows recognised; inspect full page (appendix, nonstandard layout or extraction failure)."
+  },
+  {
+    "edition": "2021-05",
+    "page": 86,
+    "rows": 0,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": "No instruction/data-type rows recognised; inspect full page (appendix, nonstandard layout or extraction failure)."
+  },
+  {
+    "edition": "2021-05",
+    "page": 87,
+    "rows": 0,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": "No instruction/data-type rows recognised; inspect full page (appendix, nonstandard layout or extraction failure)."
+  },
+  {
+    "edition": "2021-05",
+    "page": 88,
+    "rows": 0,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": "No instruction/data-type rows recognised; inspect full page (appendix, nonstandard layout or extraction failure)."
+  },
+  {
+    "edition": "2021-05",
+    "page": 89,
+    "rows": 4,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": ""
+  },
+  {
+    "edition": "2021-05",
+    "page": 90,
+    "rows": 11,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": ""
+  },
+  {
+    "edition": "2021-05",
+    "page": 91,
+    "rows": 9,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": ""
+  },
+  {
+    "edition": "2021-05",
+    "page": 92,
+    "rows": 6,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": ""
+  },
+  {
+    "edition": "2021-05",
+    "page": 93,
+    "rows": 11,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": ""
+  },
+  {
+    "edition": "2021-05",
+    "page": 94,
+    "rows": 2,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": "Table 1 row 8: empty description"
+  },
+  {
+    "edition": "2021-05",
+    "page": 95,
+    "rows": 10,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": ""
+  },
+  {
+    "edition": "2021-05",
+    "page": 96,
+    "rows": 9,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": ""
+  },
+  {
+    "edition": "2021-05",
+    "page": 97,
+    "rows": 8,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": ""
+  },
+  {
+    "edition": "2021-05",
+    "page": 98,
+    "rows": 9,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": ""
+  },
+  {
+    "edition": "2021-05",
+    "page": 99,
+    "rows": 9,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": ""
+  },
+  {
+    "edition": "2021-05",
+    "page": 100,
+    "rows": 11,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": ""
+  },
+  {
+    "edition": "2021-05",
+    "page": 101,
+    "rows": 12,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": ""
+  },
+  {
+    "edition": "2021-05",
+    "page": 102,
+    "rows": 9,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": ""
+  },
+  {
+    "edition": "2021-05",
+    "page": 103,
+    "rows": 12,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": ""
+  },
+  {
+    "edition": "2021-05",
+    "page": 104,
+    "rows": 8,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": ""
+  },
+  {
+    "edition": "2021-05",
+    "page": 105,
+    "rows": 12,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": ""
+  },
+  {
+    "edition": "2021-05",
+    "page": 106,
+    "rows": 12,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": ""
+  },
+  {
+    "edition": "2021-05",
+    "page": 107,
+    "rows": 11,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": ""
+  },
+  {
+    "edition": "2021-05",
+    "page": 108,
+    "rows": 9,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": ""
+  },
+  {
+    "edition": "2021-05",
+    "page": 109,
+    "rows": 9,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": ""
+  },
+  {
+    "edition": "2021-05",
+    "page": 110,
+    "rows": 5,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": ""
+  },
+  {
+    "edition": "2021-05",
+    "page": 111,
+    "rows": 9,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": ""
+  },
+  {
+    "edition": "2021-05",
+    "page": 112,
+    "rows": 11,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": ""
+  },
+  {
+    "edition": "2021-05",
+    "page": 113,
+    "rows": 9,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": ""
+  },
+  {
+    "edition": "2021-05",
+    "page": 114,
+    "rows": 6,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": ""
+  },
+  {
+    "edition": "2021-05",
+    "page": 115,
+    "rows": 0,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": "Table 1: CPU header could not be validated; No instruction/data-type rows recognised; inspect full page (appendix, nonstandard layout or extraction failure)."
+  },
+  {
+    "edition": "2021-05",
+    "page": 116,
+    "rows": 0,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": "Table 1: CPU header could not be validated; No instruction/data-type rows recognised; inspect full page (appendix, nonstandard layout or extraction failure)."
+  },
+  {
+    "edition": "2021-05",
+    "page": 117,
+    "rows": 0,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": "Table 1: CPU header could not be validated; No instruction/data-type rows recognised; inspect full page (appendix, nonstandard layout or extraction failure)."
+  },
+  {
+    "edition": "2021-05",
+    "page": 118,
+    "rows": 0,
+    "status": "needs review",
+    "sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+    "notes": "No instruction/data-type rows recognised; inspect full page (appendix, nonstandard layout or extraction failure)."
+  }
+]

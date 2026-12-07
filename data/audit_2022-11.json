@@ -1,0 +1,1042 @@
+[
+  {
+    "edition": "2022-11",
+    "page": 1,
+    "rows": 0,
+    "status": "front matter / review scope",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": "Not an instruction table; inspect if required."
+  },
+  {
+    "edition": "2022-11",
+    "page": 2,
+    "rows": 0,
+    "status": "front matter / review scope",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": "Not an instruction table; inspect if required."
+  },
+  {
+    "edition": "2022-11",
+    "page": 3,
+    "rows": 0,
+    "status": "front matter / review scope",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": "Not an instruction table; inspect if required."
+  },
+  {
+    "edition": "2022-11",
+    "page": 4,
+    "rows": 0,
+    "status": "front matter / review scope",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": "Not an instruction table; inspect if required."
+  },
+  {
+    "edition": "2022-11",
+    "page": 5,
+    "rows": 0,
+    "status": "front matter / review scope",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": "Not an instruction table; inspect if required."
+  },
+  {
+    "edition": "2022-11",
+    "page": 6,
+    "rows": 0,
+    "status": "front matter / review scope",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": "Not an instruction table; inspect if required."
+  },
+  {
+    "edition": "2022-11",
+    "page": 7,
+    "rows": 0,
+    "status": "front matter / review scope",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": "Not an instruction table; inspect if required."
+  },
+  {
+    "edition": "2022-11",
+    "page": 8,
+    "rows": 0,
+    "status": "front matter / review scope",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": "Not an instruction table; inspect if required."
+  },
+  {
+    "edition": "2022-11",
+    "page": 9,
+    "rows": 0,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": "Shared S7-300/400 data type marks: manual review required; no guessed CPU mapping; No instruction/data-type rows recognised; inspect full page (appendix, nonstandard layout or extraction failure)."
+  },
+  {
+    "edition": "2022-11",
+    "page": 10,
+    "rows": 0,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": "Shared S7-300/400 data type marks: manual review required; no guessed CPU mapping; No instruction/data-type rows recognised; inspect full page (appendix, nonstandard layout or extraction failure)."
+  },
+  {
+    "edition": "2022-11",
+    "page": 11,
+    "rows": 0,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": "Shared S7-300/400 data type marks: manual review required; no guessed CPU mapping; No instruction/data-type rows recognised; inspect full page (appendix, nonstandard layout or extraction failure)."
+  },
+  {
+    "edition": "2022-11",
+    "page": 12,
+    "rows": 0,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": "Shared S7-300/400 data type marks: manual review required; no guessed CPU mapping; No instruction/data-type rows recognised; inspect full page (appendix, nonstandard layout or extraction failure)."
+  },
+  {
+    "edition": "2022-11",
+    "page": 13,
+    "rows": 0,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": "Shared S7-300/400 data type marks: manual review required; no guessed CPU mapping; Shared S7-300/400 data type marks: manual review required; no guessed CPU mapping; No instruction/data-type rows recognised; inspect full page (appendix, nonstandard layout or extraction failure)."
+  },
+  {
+    "edition": "2022-11",
+    "page": 14,
+    "rows": 0,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": "Shared S7-300/400 data type marks: manual review required; no guessed CPU mapping; No instruction/data-type rows recognised; inspect full page (appendix, nonstandard layout or extraction failure)."
+  },
+  {
+    "edition": "2022-11",
+    "page": 15,
+    "rows": 4,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": ""
+  },
+  {
+    "edition": "2022-11",
+    "page": 16,
+    "rows": 10,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": ""
+  },
+  {
+    "edition": "2022-11",
+    "page": 17,
+    "rows": 10,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": ""
+  },
+  {
+    "edition": "2022-11",
+    "page": 18,
+    "rows": 8,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": ""
+  },
+  {
+    "edition": "2022-11",
+    "page": 19,
+    "rows": 8,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": ""
+  },
+  {
+    "edition": "2022-11",
+    "page": 20,
+    "rows": 9,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": ""
+  },
+  {
+    "edition": "2022-11",
+    "page": 21,
+    "rows": 11,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": ""
+  },
+  {
+    "edition": "2022-11",
+    "page": 22,
+    "rows": 10,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": ""
+  },
+  {
+    "edition": "2022-11",
+    "page": 23,
+    "rows": 11,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": ""
+  },
+  {
+    "edition": "2022-11",
+    "page": 24,
+    "rows": 11,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": ""
+  },
+  {
+    "edition": "2022-11",
+    "page": 25,
+    "rows": 7,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": ""
+  },
+  {
+    "edition": "2022-11",
+    "page": 26,
+    "rows": 7,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": ""
+  },
+  {
+    "edition": "2022-11",
+    "page": 27,
+    "rows": 12,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": ""
+  },
+  {
+    "edition": "2022-11",
+    "page": 28,
+    "rows": 11,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": ""
+  },
+  {
+    "edition": "2022-11",
+    "page": 29,
+    "rows": 10,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": ""
+  },
+  {
+    "edition": "2022-11",
+    "page": 30,
+    "rows": 5,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": ""
+  },
+  {
+    "edition": "2022-11",
+    "page": 31,
+    "rows": 7,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": ""
+  },
+  {
+    "edition": "2022-11",
+    "page": 32,
+    "rows": 8,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": "Table 1 row 3: empty description"
+  },
+  {
+    "edition": "2022-11",
+    "page": 33,
+    "rows": 9,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": ""
+  },
+  {
+    "edition": "2022-11",
+    "page": 34,
+    "rows": 7,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": ""
+  },
+  {
+    "edition": "2022-11",
+    "page": 35,
+    "rows": 9,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": ""
+  },
+  {
+    "edition": "2022-11",
+    "page": 36,
+    "rows": 8,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": ""
+  },
+  {
+    "edition": "2022-11",
+    "page": 37,
+    "rows": 6,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": ""
+  },
+  {
+    "edition": "2022-11",
+    "page": 38,
+    "rows": 3,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": ""
+  },
+  {
+    "edition": "2022-11",
+    "page": 39,
+    "rows": 6,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": ""
+  },
+  {
+    "edition": "2022-11",
+    "page": 40,
+    "rows": 8,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": ""
+  },
+  {
+    "edition": "2022-11",
+    "page": 41,
+    "rows": 11,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": ""
+  },
+  {
+    "edition": "2022-11",
+    "page": 42,
+    "rows": 11,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": ""
+  },
+  {
+    "edition": "2022-11",
+    "page": 43,
+    "rows": 8,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": ""
+  },
+  {
+    "edition": "2022-11",
+    "page": 44,
+    "rows": 11,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": ""
+  },
+  {
+    "edition": "2022-11",
+    "page": 45,
+    "rows": 9,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": ""
+  },
+  {
+    "edition": "2022-11",
+    "page": 46,
+    "rows": 10,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": ""
+  },
+  {
+    "edition": "2022-11",
+    "page": 47,
+    "rows": 10,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": ""
+  },
+  {
+    "edition": "2022-11",
+    "page": 48,
+    "rows": 11,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": ""
+  },
+  {
+    "edition": "2022-11",
+    "page": 49,
+    "rows": 11,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": ""
+  },
+  {
+    "edition": "2022-11",
+    "page": 50,
+    "rows": 9,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": ""
+  },
+  {
+    "edition": "2022-11",
+    "page": 51,
+    "rows": 12,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": ""
+  },
+  {
+    "edition": "2022-11",
+    "page": 52,
+    "rows": 4,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": ""
+  },
+  {
+    "edition": "2022-11",
+    "page": 53,
+    "rows": 6,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": ""
+  },
+  {
+    "edition": "2022-11",
+    "page": 54,
+    "rows": 12,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": ""
+  },
+  {
+    "edition": "2022-11",
+    "page": 55,
+    "rows": 11,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": ""
+  },
+  {
+    "edition": "2022-11",
+    "page": 56,
+    "rows": 14,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": ""
+  },
+  {
+    "edition": "2022-11",
+    "page": 57,
+    "rows": 6,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": ""
+  },
+  {
+    "edition": "2022-11",
+    "page": 58,
+    "rows": 10,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": ""
+  },
+  {
+    "edition": "2022-11",
+    "page": 59,
+    "rows": 9,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": ""
+  },
+  {
+    "edition": "2022-11",
+    "page": 60,
+    "rows": 10,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": ""
+  },
+  {
+    "edition": "2022-11",
+    "page": 61,
+    "rows": 9,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": ""
+  },
+  {
+    "edition": "2022-11",
+    "page": 62,
+    "rows": 8,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": ""
+  },
+  {
+    "edition": "2022-11",
+    "page": 63,
+    "rows": 7,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": ""
+  },
+  {
+    "edition": "2022-11",
+    "page": 64,
+    "rows": 8,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": ""
+  },
+  {
+    "edition": "2022-11",
+    "page": 65,
+    "rows": 8,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": ""
+  },
+  {
+    "edition": "2022-11",
+    "page": 66,
+    "rows": 10,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": ""
+  },
+  {
+    "edition": "2022-11",
+    "page": 67,
+    "rows": 8,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": ""
+  },
+  {
+    "edition": "2022-11",
+    "page": 68,
+    "rows": 10,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": ""
+  },
+  {
+    "edition": "2022-11",
+    "page": 69,
+    "rows": 10,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": ""
+  },
+  {
+    "edition": "2022-11",
+    "page": 70,
+    "rows": 8,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": ""
+  },
+  {
+    "edition": "2022-11",
+    "page": 71,
+    "rows": 11,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": ""
+  },
+  {
+    "edition": "2022-11",
+    "page": 72,
+    "rows": 11,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": ""
+  },
+  {
+    "edition": "2022-11",
+    "page": 73,
+    "rows": 7,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": ""
+  },
+  {
+    "edition": "2022-11",
+    "page": 74,
+    "rows": 4,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": ""
+  },
+  {
+    "edition": "2022-11",
+    "page": 75,
+    "rows": 5,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": ""
+  },
+  {
+    "edition": "2022-11",
+    "page": 76,
+    "rows": 2,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": ""
+  },
+  {
+    "edition": "2022-11",
+    "page": 77,
+    "rows": 4,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": ""
+  },
+  {
+    "edition": "2022-11",
+    "page": 78,
+    "rows": 7,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": ""
+  },
+  {
+    "edition": "2022-11",
+    "page": 79,
+    "rows": 9,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": ""
+  },
+  {
+    "edition": "2022-11",
+    "page": 80,
+    "rows": 3,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": ""
+  },
+  {
+    "edition": "2022-11",
+    "page": 81,
+    "rows": 9,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": ""
+  },
+  {
+    "edition": "2022-11",
+    "page": 82,
+    "rows": 8,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": ""
+  },
+  {
+    "edition": "2022-11",
+    "page": 83,
+    "rows": 6,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": ""
+  },
+  {
+    "edition": "2022-11",
+    "page": 84,
+    "rows": 6,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": ""
+  },
+  {
+    "edition": "2022-11",
+    "page": 85,
+    "rows": 8,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": ""
+  },
+  {
+    "edition": "2022-11",
+    "page": 86,
+    "rows": 7,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": ""
+  },
+  {
+    "edition": "2022-11",
+    "page": 87,
+    "rows": 10,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": ""
+  },
+  {
+    "edition": "2022-11",
+    "page": 88,
+    "rows": 4,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": ""
+  },
+  {
+    "edition": "2022-11",
+    "page": 89,
+    "rows": 7,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": ""
+  },
+  {
+    "edition": "2022-11",
+    "page": 90,
+    "rows": 9,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": ""
+  },
+  {
+    "edition": "2022-11",
+    "page": 91,
+    "rows": 5,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": ""
+  },
+  {
+    "edition": "2022-11",
+    "page": 92,
+    "rows": 0,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": "No instruction/data-type rows recognised; inspect full page (appendix, nonstandard layout or extraction failure)."
+  },
+  {
+    "edition": "2022-11",
+    "page": 93,
+    "rows": 0,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": "No instruction/data-type rows recognised; inspect full page (appendix, nonstandard layout or extraction failure)."
+  },
+  {
+    "edition": "2022-11",
+    "page": 94,
+    "rows": 0,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": "No instruction/data-type rows recognised; inspect full page (appendix, nonstandard layout or extraction failure)."
+  },
+  {
+    "edition": "2022-11",
+    "page": 95,
+    "rows": 0,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": "No instruction/data-type rows recognised; inspect full page (appendix, nonstandard layout or extraction failure)."
+  },
+  {
+    "edition": "2022-11",
+    "page": 96,
+    "rows": 0,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": "No instruction/data-type rows recognised; inspect full page (appendix, nonstandard layout or extraction failure)."
+  },
+  {
+    "edition": "2022-11",
+    "page": 97,
+    "rows": 0,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": "No instruction/data-type rows recognised; inspect full page (appendix, nonstandard layout or extraction failure)."
+  },
+  {
+    "edition": "2022-11",
+    "page": 98,
+    "rows": 0,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": "No instruction/data-type rows recognised; inspect full page (appendix, nonstandard layout or extraction failure)."
+  },
+  {
+    "edition": "2022-11",
+    "page": 99,
+    "rows": 4,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": ""
+  },
+  {
+    "edition": "2022-11",
+    "page": 100,
+    "rows": 11,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": ""
+  },
+  {
+    "edition": "2022-11",
+    "page": 101,
+    "rows": 9,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": ""
+  },
+  {
+    "edition": "2022-11",
+    "page": 102,
+    "rows": 6,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": ""
+  },
+  {
+    "edition": "2022-11",
+    "page": 103,
+    "rows": 10,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": ""
+  },
+  {
+    "edition": "2022-11",
+    "page": 104,
+    "rows": 3,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": ""
+  },
+  {
+    "edition": "2022-11",
+    "page": 105,
+    "rows": 3,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": "Table 1 row 4: empty description"
+  },
+  {
+    "edition": "2022-11",
+    "page": 106,
+    "rows": 8,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": ""
+  },
+  {
+    "edition": "2022-11",
+    "page": 107,
+    "rows": 8,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": ""
+  },
+  {
+    "edition": "2022-11",
+    "page": 108,
+    "rows": 8,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": ""
+  },
+  {
+    "edition": "2022-11",
+    "page": 109,
+    "rows": 9,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": ""
+  },
+  {
+    "edition": "2022-11",
+    "page": 110,
+    "rows": 8,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": ""
+  },
+  {
+    "edition": "2022-11",
+    "page": 111,
+    "rows": 11,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": ""
+  },
+  {
+    "edition": "2022-11",
+    "page": 112,
+    "rows": 10,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": ""
+  },
+  {
+    "edition": "2022-11",
+    "page": 113,
+    "rows": 9,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": ""
+  },
+  {
+    "edition": "2022-11",
+    "page": 114,
+    "rows": 9,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": ""
+  },
+  {
+    "edition": "2022-11",
+    "page": 115,
+    "rows": 9,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": ""
+  },
+  {
+    "edition": "2022-11",
+    "page": 116,
+    "rows": 10,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": ""
+  },
+  {
+    "edition": "2022-11",
+    "page": 117,
+    "rows": 10,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": ""
+  },
+  {
+    "edition": "2022-11",
+    "page": 118,
+    "rows": 9,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": ""
+  },
+  {
+    "edition": "2022-11",
+    "page": 119,
+    "rows": 9,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": ""
+  },
+  {
+    "edition": "2022-11",
+    "page": 120,
+    "rows": 9,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": ""
+  },
+  {
+    "edition": "2022-11",
+    "page": 121,
+    "rows": 8,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": ""
+  },
+  {
+    "edition": "2022-11",
+    "page": 122,
+    "rows": 8,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": ""
+  },
+  {
+    "edition": "2022-11",
+    "page": 123,
+    "rows": 9,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": ""
+  },
+  {
+    "edition": "2022-11",
+    "page": 124,
+    "rows": 10,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": ""
+  },
+  {
+    "edition": "2022-11",
+    "page": 125,
+    "rows": 10,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": ""
+  },
+  {
+    "edition": "2022-11",
+    "page": 126,
+    "rows": 6,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": ""
+  },
+  {
+    "edition": "2022-11",
+    "page": 127,
+    "rows": 0,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": "Table 1: CPU header could not be validated; No instruction/data-type rows recognised; inspect full page (appendix, nonstandard layout or extraction failure)."
+  },
+  {
+    "edition": "2022-11",
+    "page": 128,
+    "rows": 0,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": "Table 1: CPU header could not be validated; No instruction/data-type rows recognised; inspect full page (appendix, nonstandard layout or extraction failure)."
+  },
+  {
+    "edition": "2022-11",
+    "page": 129,
+    "rows": 0,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": "Table 1: CPU header could not be validated; No instruction/data-type rows recognised; inspect full page (appendix, nonstandard layout or extraction failure)."
+  },
+  {
+    "edition": "2022-11",
+    "page": 130,
+    "rows": 0,
+    "status": "needs review",
+    "sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+    "notes": "No instruction/data-type rows recognised; inspect full page (appendix, nonstandard layout or extraction failure)."
+  }
+]

@@ -1,0 +1,17 @@
+# Markdown add-on for SIMATIC Instruction Atlas V1
+
+Copy `export_markdown.py` into the existing Atlas root, alongside `app.py`, `review.py`, and `sources.json`. The included `sources.json` is the same source list from V1; use it for a standalone draft export or keep the existing identical file. Merge the supplied `AGENTS.md` into your existing OpenCode project instructions. Do not overwrite your custom rules.
+
+Place the four original PDFs in the existing `manuals/` directory, using names from `sources.json`. Draft mode also accepts `manuals/pdf/`, but the V1 review system requires the originals directly under `manuals/`.
+
+Install the existing requirements, or for standalone draft mode: `python -m pip install pdfplumber pymupdf`.
+
+## Commands
+
+- `python export_markdown.py draft` — raw draft Markdown per PDF page, with two native text extractions, detected table geometry and JSON glyph/colour evidence. No guessed CPU assignments. Not for production decisions.
+- `python export_markdown.py draft --edition 2025-02 --images` — also saves original page images for review.
+- `python export_markdown.py verified` — exports page-level Markdown from Atlas' fully approved CSV release. The existing Atlas review module must validate all four original PDFs, all three recorded reviews per page and CSV fingerprints. Refuses otherwise.
+
+Output: `manuals/markdown/DRAFT/V15...` and `manuals/markdown/VERIFIED/V15...`. Each edition has an INDEX.md and page files. Use `rg` or an agent's search to retrieve only matching pages. The reviewed index covers pages with reviewed rows; original PDFs retain all front matter and non-table content. Draft files include every page. Source PDF page numbers are 1-based physical page numbers, not printed page labels. Table layout extraction is best effort; text order, glyphs, merged cells and colours may require manual verification. No OCR is used. Do not use draft content as authoritative. The verified export faithfully renders stored reviewed rows; correctness of the recorded approvals remains a human engineering responsibility. Previously exported Markdown is a snapshot: after source/review changes, remove stale VERIFIED content from the AI's search scope until a new successful export. The exporter checks release validity at export time, not continuously.
+
+No original PDF or completed instruction Markdown tables are bundled: the original binaries were unavailable in the build environment. The four source links are in `sources.json`. This package is a local conversion tool, not a verified instruction database.

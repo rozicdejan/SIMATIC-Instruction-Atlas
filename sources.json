@@ -1,0 +1,77 @@
+{
+  "2017-12": {
+    "title": "December 2017 · STEP 7 V15+",
+    "tia": "V15+",
+    "s7_1200_fw": "4.2+",
+    "s7_1500_fw": "2.5+",
+    "g2_fw": "Not covered",
+    "pages": 88,
+    "filename": "comparison_2017.pdf",
+    "document_id": "A5E33284667-AF",
+    "url": "https://cache.industry.siemens.com/dl/files/375/86630375/att_940844/v1/s7_1500_compare_table_en_mnemo.pdf",
+    "cpus": [
+      "S7-300",
+      "S7-400",
+      "S7-1200",
+      "S7-1500"
+    ],
+    "legend_page": 8,
+    "first_table_page": 9
+  },
+  "2021-05": {
+    "title": "May 2021 · STEP 7 V17+",
+    "tia": "V17+",
+    "s7_1200_fw": "4.4+",
+    "s7_1500_fw": "2.9+",
+    "g2_fw": "Not covered",
+    "pages": 118,
+    "filename": "comparison_2021.pdf",
+    "document_id": "A5E33285102-AH",
+    "url": "https://cache.industry.siemens.com/dl/files/648/109797648/att_1067421/v1/s71500_compare_table_en.pdf",
+    "cpus": [
+      "S7-300",
+      "S7-400",
+      "S7-1200",
+      "S7-1500"
+    ],
+    "legend_page": 7,
+    "first_table_page": 9
+  },
+  "2022-11": {
+    "title": "November 2022 · STEP 7 V18+",
+    "tia": "V18+",
+    "s7_1200_fw": "4.6+",
+    "s7_1500_fw": "3.0+",
+    "g2_fw": "Not covered",
+    "pages": 130,
+    "filename": "comparison_2022.pdf",
+    "document_id": "A5E33285102-AJ",
+    "url": "https://cache.industry.siemens.com/dl/files/001/109816001/att_1126047/v1/s7_1500_compare_table_en-US.pdf",
+    "cpus": [
+      "S7-300",
+      "S7-400",
+      "S7-1200",
+      "S7-1500"
+    ],
+    "legend_page": 7,
+    "first_table_page": 9
+  },
+  "2025-02": {
+    "title": "February 2025 · STEP 7 V20+",
+    "tia": "V20+",
+    "s7_1200_fw": "4.6+",
+    "s7_1500_fw": "4.0+",
+    "g2_fw": "1.0+",
+    "pages": 138,
+    "filename": "comparison_2025.pdf",
+    "document_id": "A5E33285102-AK",
+    "url": "https://cache.industry.siemens.com/dl/files/777/109986777/att_1322640/v1/s7_1500_compare_table_en.pdf",
+    "cpus": [
+      "S7-300",
+      "S7-1200",
+      "S7-1500 / G2 (shared)"
+    ],
+    "legend_page": 7,
+    "first_table_page": 9
+  }
+}
