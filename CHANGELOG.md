@@ -11,7 +11,8 @@
 - Fixed validation so a legitimate `?=` mnemonic is not treated as an
   unresolved cell, and page notes can explain restricted marks.
 - 2017 draft rows reduced from 996 to 947 after duplicate removal.
-- Audit result: stable twice, 0 errors, 15 warnings; official PDF sizes match.
+- Audit result: stable twice, 0 errors, 15 warnings; official PDF sizes and
+  SHA-256 values match all four local snapshots.
 - Added tests for audit helpers and `?=` validation.
 
 ## 1.3.0 — 2026-12-07

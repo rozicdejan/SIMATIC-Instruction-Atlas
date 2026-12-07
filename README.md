@@ -32,6 +32,16 @@ Draft data is always labelled `DRAFT`; a verified release is used automatically
 once all pages pass the three recorded reviews. Use **Revalidate local PDFs /
 clear caches** after replacing a manual.
 
+## Machine audit
+
+```text
+python audit_data.py --full-remote
+```
+
+The audit runs twice, compares input digests, reports duplicates, unresolved
+cells, coverage gaps and (with `--full-remote`) the SHA-256 of the official
+Siemens PDFs. It writes `data/audit_report.json` and never approves pages.
+
 ## Streamlit Cloud
 
 If a deployment shows `KeyError: 'review'` immediately after a git push, reboot

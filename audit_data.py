@@ -6,6 +6,9 @@ data/audit_report.json.
 """
 import argparse
 import json
+import os
+import shutil
+import tempfile
 import urllib.request
 from collections import Counter
 from datetime import datetime, timezone
@@ -123,11 +126,12 @@ def audit_once():
             'errors': errors, 'warnings': warnings}
 
 
-def remote_check():
+def remote_check(full=False):
     result = {}
     for ed, src in SOURCES.items():
         local = ROOT / 'manuals' / src['filename']
-        item = {'local_size': local.stat().st_size if local.exists() else 0}
+        item = {'local_size': local.stat().st_size if local.exists() else 0,
+                'local_sha256': sha(local) if local.exists() else ''}
         try:
             req = urllib.request.Request(src['url'], method='HEAD')
             with urllib.request.urlopen(req, timeout=20) as response:
@@ -135,6 +139,15 @@ def remote_check():
                 item['remote_size'] = int(response.headers.get('content-length') or 0)
                 item['last_modified'] = response.headers.get('last-modified')
             item['same_size'] = item['remote_size'] == item['local_size']
+            if full and local.exists():
+                fd, tmp = tempfile.mkstemp(suffix='.pdf')
+                try:
+                    with os.fdopen(fd, 'wb') as out, urllib.request.urlopen(src['url'], timeout=120) as response:
+                        shutil.copyfileobj(response, out)
+                    item['remote_sha256'] = sha(Path(tmp))
+                    item['same_sha256'] = item['remote_sha256'] == item['local_sha256']
+                finally:
+                    Path(tmp).unlink(missing_ok=True)
         except Exception as e:
             item['error'] = f'{type(e).__name__}: {e}'
         result[ed] = item
@@ -163,7 +176,7 @@ def diff_reports(previous, current):
     return changes
 
 
-def run_audit(check_remote=False):
+def run_audit(check_remote=False, full_remote=False):
     first = audit_once()
     second = audit_once()
     report = {
@@ -176,7 +189,12 @@ def run_audit(check_remote=False):
         'changes_since_last_run': diff_reports(read_json(REPORT, {}), first),
     }
     if check_remote:
-        report['remote'] = remote_check()
+        report['remote'] = remote_check(full_remote)
+        for ed, item in report['remote'].items():
+            if item.get('same_size') is False:
+                report['warnings'].append(f'{ed}: local PDF size differs from the official URL')
+            if item.get('same_sha256') is False:
+                report['warnings'].append(f'{ed}: local PDF SHA-256 differs from the official URL')
     atomic_json(REPORT, report)
     return report
 
@@ -185,9 +203,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check-remote', action='store_true',
                         help='HEAD-check the official Siemens PDF sizes')
+    parser.add_argument('--full-remote', action='store_true',
+                        help='download official PDFs to a temp file and compare SHA-256')
     parser.add_argument('--json', action='store_true')
     args = parser.parse_args()
-    report = run_audit(args.check_remote)
+    report = run_audit(args.check_remote or args.full_remote, args.full_remote)
     if args.json:
         print(json.dumps(report, ensure_ascii=False, indent=2))
     else:

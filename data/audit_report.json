@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-07T09:53:07.920456+00:00",
+  "generated_utc": "2026-12-07T09:54:26.003510+00:00",
   "stable": true,
   "digest": "0575573d3e78c6bc36ec05b7687478043d48a09b278fa90ab688adde1a0de97a",
   "errors": [],
@@ -194,6 +194,48 @@
     },
     "2025-02": {
       "status": "unchanged"
+    }
+  },
+  "remote": {
+    "2017-12": {
+      "local_size": 1212721,
+      "local_sha256": "fb9d4e0231bffb828621703a1c23308ff92c4bf3860524ac604a4e56e6f18ff1",
+      "status": 200,
+      "remote_size": 1212721,
+      "last_modified": "Tue, 30 Jan 2018 10:25:06 GMT",
+      "same_size": true,
+      "remote_sha256": "fb9d4e0231bffb828621703a1c23308ff92c4bf3860524ac604a4e56e6f18ff1",
+      "same_sha256": true
+    },
+    "2021-05": {
+      "local_size": 1721789,
+      "local_sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+      "status": 200,
+      "remote_size": 1721789,
+      "last_modified": "Fri, 14 May 2021 11:15:17 GMT",
+      "same_size": true,
+      "remote_sha256": "23a1f1386a0db9fb27b0081ccadcaa0d7a7def8e7c8d21426a3ede4b42fb66c4",
+      "same_sha256": true
+    },
+    "2022-11": {
+      "local_size": 1346357,
+      "local_sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+      "status": 200,
+      "remote_size": 1346357,
+      "last_modified": "Tue, 10 Jan 2023 15:11:21 GMT",
+      "same_size": true,
+      "remote_sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+      "same_sha256": true
+    },
+    "2025-02": {
+      "local_size": 5164038,
+      "local_sha256": "f830c919f8ff5ab182b72bb8ed09c9f26bcc204f52791923a2da984d25181615",
+      "status": 200,
+      "remote_size": 5164038,
+      "last_modified": "Thu, 03 Apr 2025 12:42:26 GMT",
+      "same_size": true,
+      "remote_sha256": "f830c919f8ff5ab182b72bb8ed09c9f26bcc204f52791923a2da984d25181615",
+      "same_sha256": true
     }
   }
 }
