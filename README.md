@@ -6,6 +6,29 @@ Place the four original PDFs in the existing `manuals/` directory, using names f
 
 Install the existing requirements, or for standalone draft mode: `python -m pip install pdfplumber pymupdf`.
 
+## Web app (v1.1.0)
+
+Run from this directory:
+
+```text
+streamlit run app.py
+```
+
+The app reads the four PDFs from `manuals/`; it never downloads or caches
+documents from Siemens. The local file is the source of truth. Replacing a PDF
+changes its SHA-256 and invalidates draft rows, review state and publication.
+
+- **Instruction explorer** — fuzzy/exact search with CPU, language and edition filters.
+- **Batch compatibility check** — paste mnemonics and compare exact matches across editions.
+- **Source evidence** — highlighted row in the original PDF and a copyable citation.
+- **Compare versions** — exact-mnemonic comparison across the four reference editions.
+- **Import & 3-pass review** — source import status, extraction audit, page review.
+- **Manual library** — local file validation (page count and cover date).
+
+Draft data is always labelled `DRAFT`; a verified release is used automatically
+once all pages pass the three recorded reviews. Use **Revalidate local PDFs /
+clear caches** after replacing a manual.
+
 ## Commands
 
 - `python export_markdown.py draft` — raw draft Markdown per PDF page, with two native text extractions, detected table geometry and JSON glyph/colour evidence. No guessed CPU assignments. Not for production decisions.

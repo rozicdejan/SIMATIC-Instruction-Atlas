@@ -32,6 +32,10 @@ def manual(ed): return ROOT/'manuals'/SOURCES[ed]['filename']
 @lru_cache(maxsize=8)
 def _digest(path,size,mtime_ns): return sha(Path(path))
 
+def clear_source_cache():
+    # Force SHA-256 to be recomputed after a local PDF is replaced or revalidated.
+    _digest.cache_clear()
+
 def current_digest(ed):
     p=manual(ed)
     if not p.exists():return ''

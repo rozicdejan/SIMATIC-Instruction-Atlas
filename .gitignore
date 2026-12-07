@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local secrets
+.streamlit/secrets.toml
+
+# Generated Atlas state and exports
+data/*.json
+data/*.csv
+data/*.tmp
+
+# Siemens source PDFs and derived Markdown are local snapshots, not redistributed
+manuals/*.pdf
+manuals/pdf/
+manuals/markdown/
+
+# OS / editor / test caches
+.DS_Store
+Thumbs.db
+*.log
+.pytest_cache/
+.ruff_cache/

@@ -4,8 +4,11 @@ import pandas as pd
 import streamlit as st
 import pymupdf as fitz
 from extract import SOURCES,CPUS,LANGS,run,render_page
-from review import (DATA,PASSES,MARKS,manual,current_digest,load,save,read_json,update_page,checks,validate_page,approve,coverage,publish_all,publication_valid,invalidate_publication)
+from review import (DATA,PASSES,MARKS,manual,current_digest,load,save,read_json,update_page,checks,validate_page,approve,coverage,publish_all,publication_valid,invalidate_publication,clear_source_cache)
 from search import ranked,exact_command
+from queries import parse_mnemonics,batch_results,citation,row_boxes,table_columns,MISSING
+
+APP_VERSION='1.1.0'
 
 st.set_page_config(page_title='SIMATIC | Instruction Atlas',page_icon='⚙️',layout='wide')
 st.markdown('''<style>
@@ -13,7 +16,7 @@ st.markdown('''<style>
 </style><div class="hero"><small>ENGINEERING REFERENCE / PLC</small><h1>SIMATIC Instruction Atlas</h1><p>CPU compatibility · Instruction search · Version history · Three-pass source verification</p></div>''',unsafe_allow_html=True)
 
 @st.cache_data(show_spinner=False)
-def source_image(path,digest,p): return render_page(Path(path),p)
+def source_image(path,digest,p,boxes=()): return render_page(Path(path),p,boxes)
 
 @st.cache_data(show_spinner=False)
 def secondary_text(path,digest,p):
@@ -116,16 +119,30 @@ def styled(df):
     cols=[c for c in CPUS if c in df.columns]
     return df.style.map(shade,subset=cols) if cols else df
 
-def frame(rows,cols):return pd.DataFrame(rows).reindex(columns=cols).fillna('')
+def frame(rows,cols):return pd.DataFrame(rows).reindex(columns=cols).fillna('').astype(str)
 def csv_bytes(df):return df.to_csv(index=False).encode('utf-8-sig')
 
 def show_table(rows,cols):
     st.dataframe(styled(frame(rows,cols)),hide_index=True,width='stretch',height=min(620,75+35*len(rows)),column_config={'review':st.column_config.TextColumn('Verification'),'description':st.column_config.TextColumn('Instruction / description',width='large'),'notes':st.column_config.TextColumn('Comments / restrictions',width='large'),'page':'PDF page'})
 
+def source_evidence(r):
+    st.code(citation(r),language=None)
+    st.caption('Use the copy icon in the citation block. Highlighted geometry is stored draft evidence; verify it against the original page.')
+    ed=r.get('edition')
+    if ed not in SOURCES:return
+    path=manual(ed)
+    if not path.exists():return
+    page=str(r.get('page',''))
+    if not page.isdigit():return
+    p=int(page); digest=current_digest(ed)
+    raw=draft_page(ed,digest,p) if digest else []
+    boxes=tuple(row_boxes(r,raw))
+    st.image(source_image(str(path),digest,p,boxes),caption=f'Original PDF page {p} — selected row highlighted')
+
 with st.sidebar:
     st.header('Instruction Atlas')
-    page=st.radio('Workspace',['Instruction explorer','Compare versions','Import & 3-pass review','Manual library'],label_visibility='collapsed')
-    if page in ('Instruction explorer','Compare versions'):
+    page=st.radio('Workspace',['Instruction explorer','Batch compatibility check','Compare versions','Import & 3-pass review','Manual library'],label_visibility='collapsed')
+    if page in ('Instruction explorer','Batch compatibility check','Compare versions'):
         published=current_publication()
         if published:st.success('Verified 3/3 release loaded.')
         else:st.warning('Draft mode — no verified release.')
@@ -135,13 +152,13 @@ with st.sidebar:
     st.caption(f"STEP 7 {src['tia']} | S7-1200 FW {src['s7_1200_fw']} | S7-1500 FW {src['s7_1500_fw']}")
     st.link_button('Original Siemens PDF',src['url'])
     st.divider()
-    st.caption('Independent reference tool. Source marks are not a guarantee of CPU/firmware-specific execution. Do not use draft data for engineering decisions.')
+    st.caption(f'v{APP_VERSION} — Independent reference tool. Source marks are not a guarantee of CPU/firmware-specific execution. Do not use draft data for engineering decisions.')
 
 if page=='Manual library':
     st.subheader('Original Siemens manuals')
     for key,s in SOURCES.items():
         with st.container(border=True):
-            c1,c2=st.columns([3,1]); c1.markdown('**'+s['title']+'**'); c1.caption(f"{s['pages']} PDF pages · {s['document_id']} · 1200 FW {s['s7_1200_fw']} · 1500 FW {s['s7_1500_fw']} · G2 {s['g2_fw']}")
+            c1,c2=st.columns([2,1]); c1.markdown('**'+s['title']+'**'); c1.caption(f"{s['pages']} PDF pages · {s['document_id']} · 1200 FW {s['s7_1200_fw']} · 1500 FW {s['s7_1500_fw']} · G2 {s['g2_fw']}")
             c2.link_button('Download PDF',s['url']); p=manual(key); st.code('manuals/'+p.name,language=None)
             status=manual_status(key)
             if status['valid']: st.success(f'Installed and validated — {status["pages"]} pages, cover date matches.')
@@ -150,7 +167,7 @@ if page=='Manual library':
             if p.exists(): st.download_button('Download local PDF',p.read_bytes(),p.name,'application/pdf',key='manual'+key)
     st.stop()
 
-if page in ['Instruction explorer','Compare versions']:
+if page in ['Instruction explorer','Batch compatibility check','Compare versions']:
     if published:
         st.success('3/3 review recorded for every source page. Local PDF, review and CSV fingerprints match.')
         rows=final_data()
@@ -180,9 +197,24 @@ if page in ['Instruction explorer','Compare versions']:
             k=st.selectbox('Inspect source row',range(len(found)),format_func=lambda i:f"{found[i]['edition']} · p{found[i]['page']} · {found[i]['description'][:95]}")
             r=found[k]; s=SOURCES[r['edition']];p=int(r['page']); st.link_button(f'Original PDF page {p}',s['url']+f'#page={p}');st.write(r['notes'] or 'No row notes recorded.')
             st.write('Introduction evidence:',r.get('version_evidence') or 'Not explicitly recorded.')
-            path=manual(r['edition'])
-            if path.exists():st.image(source_image(str(path),current_digest(r['edition']),p),caption='Full original PDF page')
+            source_evidence(r)
         else:st.info('No match. Lower the search threshold or remove filters.')
+    elif page=='Batch compatibility check':
+        st.subheader('Batch compatibility check')
+        st.caption('Paste one mnemonic per line (comma/semicolon also works). Matching is exact; a missing row means “not listed”, not “unsupported”.')
+        text=st.text_area('Instructions / mnemonics',height=150,placeholder='TON\nTOF\nProgram_Alarm\nMODBUS')
+        editions=st.multiselect('Manual editions',list(SOURCES),default=list(SOURCES),format_func=lambda x:SOURCES[x]['title'])
+        mnemonics=parse_mnemonics(text)
+        if not mnemonics:st.info('Paste at least one mnemonic to build the matrix.');st.stop()
+        if len(mnemonics)>100:st.warning('Only the first 100 mnemonics are checked.');mnemonics=mnemonics[:100]
+        if not editions:st.info('Select at least one edition.');st.stop()
+        out=batch_results(rows,mnemonics,editions)
+        found={r['input'] for r in out if str(r.get('description'))!=MISSING}
+        c1,c2,c3=st.columns(3);c1.metric('Mnemonics',len(mnemonics));c2.metric('Found in ≥1 edition',len(found));c3.metric('Result rows',len(out))
+        show_table(out,table_columns())
+        st.download_button('Export batch report with citations',csv_bytes(pd.DataFrame(out)),'batch_compatibility.csv','text/csv')
+        k=st.selectbox('Inspect result',range(len(out)),format_func=lambda i:f"{out[i]['input']} · {out[i]['edition']} · {str(out[i].get('description',''))[:70]}")
+        source_evidence(out[k])
     else:
         st.subheader('Compare across manual versions')
         st.caption('Choose a fuzzy search result, then compare the exact mnemonic. Not listed ≠ unsupported. A publication date is not a release date.')
@@ -220,6 +252,9 @@ with st.expander('Source import status',expanded=True):
     missing=[r['edition'] for r in status if not r['valid']]
     if missing:st.warning('Source PDFs missing or invalid: '+', '.join(missing)+'. Upload them below.')
     else:st.success('All four source PDFs are installed and validated.')
+    st.caption('Source PDFs are local snapshots in manuals/. Nothing is downloaded from Siemens. Replacing a PDF changes its SHA-256 and invalidates review/publication.')
+    if st.button('Revalidate local PDFs / clear caches'):
+        clear_source_cache(); st.cache_data.clear(); st.rerun()
 allgood=sum(r['good'] for r in status); alltotal=sum(r['total'] for r in status)
 if alltotal:st.progress(allgood/alltotal,text=f'{allgood}/{alltotal} pages completely reviewed')
 if st.button('Publish all final CSVs',type='primary',disabled=allgood!=alltotal):
