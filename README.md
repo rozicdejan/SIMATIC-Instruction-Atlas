@@ -21,6 +21,7 @@ changes its SHA-256 and invalidates draft rows, review state and publication.
 - **Instruction explorer** — fuzzy/exact search with CPU, language and edition filters.
 - **Batch compatibility check** — paste mnemonics and compare exact matches across editions.
 - **CPU migration check** — compare source/target CPUs and list differences with citations.
+  For 2025, S7-1500 uses the shared S7-1500/G2 column and is marked `shared=yes`.
 - **Source evidence** — highlighted row in the original PDF and a copyable citation.
 - **Compare versions** — exact-mnemonic comparison across the four reference editions.
 - **Import & 3-pass review** — source import status, extraction audit, page review,

@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.6.1 — 2026-12-07
+
+- Fixed the S7-1500 filter for the 2025 edition: it now reads the shared
+  S7-1500/G2 source column and labels those rows with `shared=yes`.
+- CPU migration check uses the shared column for S7-1500 and skips comparing
+  two labels that resolve to the same shared column.
+- The explorer shows both `S7-1500` and the shared column when S7-1500 is
+  selected, so provenance stays visible.
+- Added shared-column regression tests; test suite is now 53 tests.
+
 ## 1.6.0 — 2026-12-07
 
 - Added **per-edition verified publication**: each edition gets its own manifest

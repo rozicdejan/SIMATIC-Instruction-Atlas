@@ -10,6 +10,26 @@ from search import norm, command_tokens
 
 POSITIVE = {'✓', '(✓)', '☑', '1500 only', 'T only'}
 MISSING = 'Not listed in this edition'
+SHARED_CPU = 'S7-1500 / G2 (shared)'
+
+
+def cpu_column(ed, cpu):
+    """Source column that carries a CPU's mark for this edition.
+
+    2025 has no separate S7-1500 column; it uses the shared S7-1500/G2 column.
+    The caller must keep the shared provenance visible.
+    """
+    cpus = SOURCES.get(ed, {}).get('cpus', [])
+    if cpu in cpus:
+        return cpu
+    if cpu == 'S7-1500' and SHARED_CPU in cpus:
+        return SHARED_CPU
+    return None
+
+
+def cpu_mark_value(row, ed, cpu):
+    column = cpu_column(ed, cpu)
+    return (row.get(column, '') if column else '', column)
 
 
 def parse_mnemonics(text):
@@ -161,11 +181,12 @@ def cpu_delta_rows(rows, source, target, editions=None, direction='source only')
         ed = row.get('edition')
         if ed not in editions or ed not in SOURCES:
             continue
-        cpus = SOURCES[ed]['cpus']
-        if source not in cpus or target not in cpus:
+        source_col = cpu_column(ed, source)
+        target_col = cpu_column(ed, target)
+        if not source_col or not target_col or source_col == target_col:
             continue
-        source_mark = row.get(source, '')
-        target_mark = row.get(target, '')
+        source_mark = row.get(source_col, '')
+        target_mark = row.get(target_col, '')
         delta = None
         if want_source and source_mark in POSITIVE and target_mark not in POSITIVE:
             delta = 'Source only'
@@ -177,7 +198,9 @@ def cpu_delta_rows(rows, source, target, editions=None, direction='source only')
         if key in seen:
             continue
         seen.add(key)
-        out.append(dict(row, delta=delta, citation=citation(row)))
+        out.append(dict(row, delta=delta, citation=citation(row),
+                        source_column=source_col, target_column=target_col,
+                        shared='yes' if SHARED_CPU in (source_col, target_col) else ''))
     return sorted(out, key=lambda r: (r['edition'], int(r.get('page') or 0)))
 
 

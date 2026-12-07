@@ -41,6 +41,18 @@ class CpuDeltaTests(unittest.TestCase):
             'S7-400', 'S7-1200', ['2025-02'], 'source only')
         self.assertEqual(out, [])
 
+    def test_shared_1500_column_is_used_for_2025(self):
+        rows = [{'edition': '2025-02', 'page': '18', 'description': 'SR',
+                 'S7-1200': '—', 'S7-1500 / G2 (shared)': '✓'}]
+        out = queries.cpu_delta_rows(rows, 'S7-1500', 'S7-1200', ['2025-02'], 'source only')
+        self.assertEqual(len(out), 1)
+        self.assertEqual(out[0]['shared'], 'yes')
+
+    def test_same_shared_column_is_skipped(self):
+        rows = [{'edition': '2025-02', 'page': '18', 'description': 'SR',
+                 'S7-1200': '—', 'S7-1500 / G2 (shared)': '✓'}]
+        self.assertEqual(queries.cpu_delta_rows(rows, 'S7-1500', queries.SHARED_CPU, ['2025-02'], 'both'), [])
+
     def test_duplicate_rows_are_collapsed(self):
         row = rows()[0]
         out = queries.cpu_delta_rows([row, dict(row)], 'S7-300', 'S7-1200', ['2021-05'], 'source only')

@@ -6,10 +6,10 @@ import pymupdf as fitz
 from extract import SOURCES,CPUS,LANGS,run,render_page
 from review import (DATA,PASSES,MARKS,manual,current_digest,load,save,read_json,update_page,checks,validate_page,approve,coverage,publish_all,publication_valid,invalidate_publication,clear_source_cache,set_ignored,ignored_pages,edition_publication_valid,publish_edition)
 from search import ranked,exact_command
-from queries import parse_mnemonics,batch_results,citation,row_boxes,table_columns,MISSING,cpu_delta_rows
+from queries import parse_mnemonics,batch_results,citation,row_boxes,table_columns,MISSING,cpu_delta_rows,cpu_mark_value,SHARED_CPU
 from readiness import readiness_rows,readiness_summary,next_unfinished,STATUS_ORDER
 
-APP_VERSION='1.6.0'
+APP_VERSION='1.6.1'
 
 st.set_page_config(page_title='SIMATIC | Instruction Atlas',page_icon='⚙️',layout='wide')
 st.markdown('''<style>
@@ -205,10 +205,15 @@ if page in ['Instruction explorer','Batch compatibility check','CPU migration ch
         filtered=[r for r in rows if r['edition'] in editions]
         groups=sorted({r['group'] for r in filtered if r.get('group')})
         c1,c2,c3=st.columns(3); group=c1.selectbox('Instruction group',['All']+groups); lang=c2.selectbox('Search results with language cell',['All']+LANGS); threshold=c3.slider('Fuzzy match threshold',50,95,68)
-        filtered=[r for r in filtered if (group=='All' or r['group']==group) and (cpu=='All' or (r.get(cpu) and (marker=='Any' or r[cpu]==marker))) and (lang=='All' or r.get(lang) not in ('','—','nn',None))]
+        def cpu_mark(r,cpu):
+            return cpu_mark_value(r,r['edition'],cpu)[0]
+        filtered=[r for r in filtered if (group=='All' or r['group']==group) and (cpu=='All' or (cpu_mark(r,cpu) and (marker=='Any' or cpu_mark(r,cpu)==marker))) and (lang=='All' or r.get(lang) not in ('','—','nn',None))]
         found=[dict(r,match=s) for s,r in ranked(filtered,q,threshold)]
         st.metric('Matching rows',len(found)); st.caption('Exact mnemonic matches rank highest. Fuzzy results are suggestions only. CPU and language cells are separate source evidence, not a fully enumerated support matrix.')
-        cols=['edition','review','description','group',*(CPUS if cpu=='All' else [cpu]),*LANGS,'introduced_tia','notes','page','match']
+        if cpu=='S7-1500' and '2025-02' in editions:
+            st.caption('2025 S7-1500 values are sourced from the shared S7-1500/G2 column; this is not independent G2 evidence.')
+        cpu_cols=CPUS if cpu=='All' else ([cpu,SHARED_CPU] if cpu=='S7-1500' else [cpu])
+        cols=['edition','review','description','group',*cpu_cols,*LANGS,'introduced_tia','notes','page','match']
         if found:
             show_table(found,cols)
             verified_found=[r for r in found if r.get('edition') in verified]
@@ -250,8 +255,10 @@ if page in ['Instruction explorer','Batch compatibility check','CPU migration ch
         source_only=sum(1 for r in out if r['delta']=='Source only');target_only=sum(1 for r in out if r['delta']=='Target only')
         c1,c2,c3=st.columns(3);c1.metric('Rows',len(out));c2.metric('Source only',source_only);c3.metric('Target only',target_only)
         if out:
-            cols=['delta','edition','review','description','group',source_cpu,target_cpu,'LAD','STL','SCL','notes','page']
+            cols=['delta','edition','review','description','group',source_cpu,target_cpu,'shared','LAD','STL','SCL','notes','page']
             show_table(out,cols)
+            if any(r.get('shared') for r in out):
+                st.caption('Rows with shared=yes use the 2025 S7-1500/G2 column; this is not independent G2 evidence.')
             st.download_button('Export CPU migration report with citations',csv_bytes(pd.DataFrame(out)),'cpu_migration.csv','text/csv')
             k=st.selectbox('Inspect result',range(len(out)),format_func=lambda i:f"{out[i]['delta']} · {out[i]['edition']} · p{out[i].get('page')} · {str(out[i].get('description',''))[:60]}")
             source_evidence(out[k])
