@@ -71,12 +71,39 @@ def normalize_rows(ed,p,rows,digest):
 
 def update_page(state,ed,p,rows,classification,notes):
     old=state['pages'].get(str(p),{})
-    new={'rows':normalize_rows(ed,p,rows,state['source_sha256']),'classification':classification,'notes':notes.strip(),'passes':[]}
+    new={'rows':normalize_rows(ed,p,rows,state['source_sha256']),'classification':classification,'notes':notes.strip(),'passes':[],'ignored':False,'scope_reason':''}
     if old and revision(old)==revision(new): new['passes']=checks(old)
     state['pages'][str(p)]=new
     return new
 
+def set_ignored(state,ed,pages,reason=''):
+    """Exclude pages with no extracted rows from the 3-pass review.
+
+    This is an explicit human decision, never an automatic approval of rows.
+    Pages that contain extracted rows must be reviewed instead.
+    """
+    reason=reason.strip() or 'No instruction/data-type table on this page; marked out of scope.'
+    for p in pages:
+        page=state['pages'].get(str(p))
+        if page and page.get('rows'):
+            raise ValueError(f'Page {p} has extracted rows; review it instead of ignoring it.')
+        if not page:
+            page={'rows':[],'classification':'No relevant tables','notes':reason,'passes':[]}
+        page['classification']='No relevant tables'
+        if not page.get('notes'): page['notes']=reason
+        page['ignored']=True
+        page['scope_reason']=reason
+        page['passes']=[]
+        state['pages'][str(p)]=page
+    return state
+
+def ignored_pages(ed,state=None):
+    state=state or load(ed)
+    return [p for p in range(1,SOURCES[ed]['pages']+1)
+            if state['pages'].get(str(p),{}).get('ignored')]
+
 def validate_page(ed,page):
+    if page.get('ignored'): return []
     errors=[]; rows=page['rows']; cls=page['classification']
     if cls not in ['Instruction / data tables','Other reference tables','No relevant tables']: errors.append('Select page classification.')
     if cls=='No relevant tables' and rows: errors.append('A non-table page cannot contain rows.')
@@ -98,7 +125,9 @@ def validate_page(ed,page):
 
 def approve(state,ed,p,number,reviewer):
     if state['source_sha256']!=current_digest(ed) or not state['source_sha256']: raise ValueError('Original PDF missing or changed.')
-    page=state['pages'][str(p)]; errors=validate_page(ed,page)
+    page=state['pages'][str(p)]
+    if page.get('ignored'): raise ValueError('Page is marked out of scope; return it to review scope first.')
+    errors=validate_page(ed,page)
     if errors: raise ValueError('\n'.join(errors))
     old=checks(page)
     if number!=len(old)+1 or number>3: raise ValueError('Passes must be completed in order.')
@@ -112,6 +141,7 @@ def coverage(ed,state=None):
     if state.get('source_sha256') and state['source_sha256']==current_digest(ed):
         for p in range(1,total+1):
             page=state['pages'].get(str(p))
+            if page and page.get('ignored'): good.append(p); continue
             if page and len(checks(page))==3 and not validate_page(ed,page): good.append(p)
     return good,total
 
@@ -135,7 +165,7 @@ def publish_all():
         if not rows: raise ValueError('No reviewed rows for '+ed)
         path=DATA/f'instructions_{ed}.csv'; write_csv(path,rows,FIELDS+EXTRA)
         manifest['files'][path.name]=sha(path)
-        manifest['editions'][ed]={'source_sha256':current_digest(ed),'review_sha256':canonical(load(ed)),'rows':len(rows),'pages':SOURCES[ed]['pages']}
+        manifest['editions'][ed]={'source_sha256':current_digest(ed),'review_sha256':canonical(load(ed)),'rows':len(rows),'pages':SOURCES[ed]['pages'],'ignored_pages':ignored_pages(ed)}
     path=DATA/'instructions_all.csv'; write_csv(path,combined,FIELDS+EXTRA); manifest['files'][path.name]=sha(path)
     atomic_json(DATA/'publication.json',manifest)
     return path

@@ -7,18 +7,26 @@ from extract import SOURCES
 from review import checks, validate_page, coverage
 
 STATUS_ORDER = [
-    'Not started',
-    'Fix validation errors',
-    'Ready for pass 1',
-    'Ready for pass 2',
-    'Ready for pass 3',
     '3/3 done',
+    'Out of scope',
+    'Ready for pass 3',
+    'Ready for pass 2',
+    'Ready for pass 1',
+    'Fix validation errors',
+    'Not started',
 ]
 
 
 def page_readiness(ed, page_no, page, audit_row=None):
     """Describe one source page without changing any review state."""
     audit_row = audit_row or {}
+    if page and page.get('ignored'):
+        return {
+            'edition': ed, 'page': page_no, 'passes': 0,
+            'rows': len(page.get('rows') or []), 'status': 'Out of scope',
+            'classification': page.get('classification', 'No relevant tables'),
+            'issues': page.get('scope_reason') or 'Marked out of scope.',
+        }
     passes = len(checks(page)) if page else 0
     rows = len(page['rows']) if page else int(audit_row.get('rows') or 0)
     errors = validate_page(ed, page) if page else []
@@ -65,7 +73,8 @@ def readiness_summary(rows):
     counts = {status: 0 for status in STATUS_ORDER}
     for row in rows:
         counts[row['status']] = counts.get(row['status'], 0) + 1
-    return {'total': len(rows), 'done': counts.get('3/3 done', 0), 'counts': counts}
+    return {'total': len(rows), 'done': counts.get('3/3 done', 0),
+            'ignored': counts.get('Out of scope', 0), 'counts': counts}
 
 
 def next_unfinished(ed, state, current):

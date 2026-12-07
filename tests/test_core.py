@@ -36,6 +36,26 @@ class ReviewTests(unittest.TestCase):
         self.page();review.save('test',self.state)
         with patch.object(review,'current_digest',return_value='new'):self.assertEqual(review.load('test')['pages'],{})
 
+    def test_ignored_page_counts_as_covered(self):
+        review.update_page(self.state,'test',1,[],'No relevant tables','No table')
+        review.set_ignored(self.state,'test',[1],'No instruction table')
+        self.assertEqual(review.validate_page('test',self.state['pages']['1']),[])
+        self.assertEqual(review.coverage('test',self.state),([1],2))
+        with self.assertRaises(ValueError):review.approve(self.state,'test',1,1,'A')
+
+    def test_page_with_rows_cannot_be_ignored(self):
+        self.page()
+        with self.assertRaises(ValueError):review.set_ignored(self.state,'test',[1],'x')
+
+    def test_ignored_page_publishes_without_three_passes(self):
+        review.update_page(self.state,'test',1,[],'No relevant tables','No table')
+        review.set_ignored(self.state,'test',[1],'No table')
+        self.page(2)
+        for n in (1,2,3):review.approve(self.state,'test',2,n,'Tester')
+        review.save('test',self.state)
+        review.publish_all()
+        self.assertTrue(review.publication_valid())
+
 class SearchTests(unittest.TestCase):
     def test_search(self):
         rows=[{'SCL':'Program_Alarm','description':'Generate program alarm','notes':'Firmware restriction'},{'SCL':'TON','description':'On delay timer','notes':'Pneumatic'}]

@@ -36,6 +36,18 @@ class PageReadinessTests(unittest.TestCase):
         self.assertIn('description required', row['issues'])
         self.assertIn('Extractor warning', row['issues'])
 
+    def test_ignored_page_is_out_of_scope(self):
+        page = {
+            'rows': [], 'classification': 'No relevant tables',
+            'notes': 'No table', 'passes': [], 'ignored': True,
+            'scope_reason': 'No instruction table',
+        }
+        row = readiness.page_readiness('2017-12', 1, page)
+        self.assertEqual(row['status'], 'Out of scope')
+        summary = readiness.readiness_summary([row])
+        self.assertEqual(summary['ignored'], 1)
+        self.assertEqual(summary['done'], 0)
+
     def test_valid_page_without_passes_is_ready_for_pass_1(self):
         page = {
             'rows': [], 'classification': 'No relevant tables',

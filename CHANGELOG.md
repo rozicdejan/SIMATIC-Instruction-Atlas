@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.3.0 — 2026-12-07
+
+- Added **Out of scope** pages: zero-row pages can be detected and explicitly
+  excluded from the three-pass review. Pages with extracted rows cannot be ignored.
+- Coverage and publication now count out-of-scope pages as satisfied, while the
+  readiness dashboard reports them separately.
+- Added a review-page notice for ignored pages and an `out of scope` page label.
+- Added tests for ignored-page coverage, approval refusal and publication.
+
 ## 1.2.0 — 2026-12-07
 
 - Added **Review readiness** dashboard: automatic checks for all source pages,

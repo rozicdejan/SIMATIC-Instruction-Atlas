@@ -4,12 +4,12 @@ import pandas as pd
 import streamlit as st
 import pymupdf as fitz
 from extract import SOURCES,CPUS,LANGS,run,render_page
-from review import (DATA,PASSES,MARKS,manual,current_digest,load,save,read_json,update_page,checks,validate_page,approve,coverage,publish_all,publication_valid,invalidate_publication,clear_source_cache)
+from review import (DATA,PASSES,MARKS,manual,current_digest,load,save,read_json,update_page,checks,validate_page,approve,coverage,publish_all,publication_valid,invalidate_publication,clear_source_cache,set_ignored,ignored_pages)
 from search import ranked,exact_command
 from queries import parse_mnemonics,batch_results,citation,row_boxes,table_columns,MISSING
 from readiness import readiness_rows,readiness_summary,next_unfinished,STATUS_ORDER
 
-APP_VERSION='1.2.0'
+APP_VERSION='1.3.0'
 
 st.set_page_config(page_title='SIMATIC | Instruction Atlas',page_icon='⚙️',layout='wide')
 st.markdown('''<style>
@@ -265,7 +265,7 @@ with st.expander('Source import status',expanded=True):
     if st.button('Revalidate local PDFs / clear caches'):
         clear_source_cache(); st.cache_data.clear(); st.rerun()
 allgood=sum(r['good'] for r in status); alltotal=sum(r['total'] for r in status)
-if alltotal:st.progress(allgood/alltotal,text=f'{allgood}/{alltotal} pages completely reviewed')
+if alltotal:st.progress(allgood/alltotal,text=f'{allgood}/{alltotal} pages reviewed or out of scope')
 if st.button('Publish all final CSVs',type='primary',disabled=allgood!=alltotal):
     try:publish_all();st.success('All final CSVs and verification manifest written locally.');st.rerun()
     except Exception as e:st.error(str(e))
@@ -276,14 +276,33 @@ states={key:current_state(key) for key in SOURCES}
 readiness=current_readiness()
 summary=readiness_summary(readiness)
 st.subheader('Review readiness')
-c1,c2,c3=st.columns(3);c1.metric('Source pages',summary['total']);c2.metric('3/3 done',summary['done']);c3.metric('Remaining',summary['total']-summary['done'])
+c1,c2,c3,c4=st.columns(4);c1.metric('Source pages',summary['total']);c2.metric('3/3 done',summary['done']);c3.metric('Out of scope',summary['ignored']);c4.metric('Remaining',summary['total']-summary['done']-summary['ignored'])
 counts=pd.DataFrame([{'status':s,'pages':summary['counts'].get(s,0)} for s in STATUS_ORDER])
 st.table(counts)
 st.caption('This dashboard only reports readiness; it does not approve pages. A page needs three recorded passes before the release can be published.')
 with st.expander('Pages needing attention',expanded=False):
-    issues=[r for r in readiness if r['status']!='3/3 done']
+    issues=[r for r in readiness if r['status'] not in ('3/3 done','Out of scope')]
     st.dataframe(pd.DataFrame(issues),hide_index=True,width='stretch',height=400)
     st.download_button('Download readiness report',csv_bytes(pd.DataFrame(readiness)),'review_readiness.csv','text/csv')
+candidates=[r for r in readiness if r['rows']==0 and r['status'] not in ('3/3 done','Out of scope')]
+with st.expander('Pages without instruction tables (auto-detect)',expanded=False):
+    st.caption('Only pages with zero extracted rows are listed. Front matter is preselected; inspect any other page before ignoring it. Pages with extracted rows cannot be ignored.')
+    if candidates:
+        cand=pd.DataFrame(candidates)
+        cand['ignore']=[bool(r['page']<SOURCES[r['edition']]['first_table_page'] and r['passes']==0) for r in candidates]
+        edited=st.data_editor(cand[['ignore','edition','page','rows','passes','status','issues']],hide_index=True,width='stretch',height=300,column_config={'ignore':st.column_config.CheckboxColumn('Ignore')},key='scope-detect')
+        if st.button('Mark selected pages as out of scope'):
+            selected=[(row['edition'],int(row['page'])) for _,row in edited.iterrows() if bool(row['ignore'])]
+            if not selected:st.info('Select at least one page.')
+            else:
+                touched=set()
+                for ed2,p in selected:
+                    try:set_ignored(states[ed2],ed2,[p],'Auto-detected: page has no extracted instruction/data-type rows; excluded from 3-pass review.')
+                    except ValueError as e:st.error(str(e))
+                    touched.add(ed2)
+                for ed2 in touched:save(ed2,states[ed2])
+                invalidate_publication();st.rerun()
+    else:st.success('No zero-row pages remain in the review queue.')
 path=manual(ed);st.code('manuals/'+path.name,language=None)
 if not path.exists():
     up=st.file_uploader('Add original Siemens PDF',type=['pdf'],key=ed)
@@ -310,7 +329,13 @@ if jump is not None:st.session_state['reviewpage'+ed]=jump
 target=next_unfinished(ed,state,st.session_state.get('reviewpage'+ed,1))
 if target and st.button(f'Jump to next unfinished page (p{target})'):
     st.session_state['reviewpage'+ed]=target;st.rerun()
-page_no=st.selectbox('Source page (cover = 1)',range(1,total+1),format_func=lambda p:f'{p:03} — {"3/3 OK" if p in good else str(len(checks(state["pages"][str(p)])))+"/3" if str(p) in state["pages"] else "Pending"}',key='reviewpage'+ed)
+def page_label(p):
+    page=state['pages'].get(str(p))
+    if page and page.get('ignored'):return f'{p:03} — out of scope'
+    if p in good:return f'{p:03} — 3/3 OK'
+    if page:return f'{p:03} — {len(checks(page))}/3'
+    return f'{p:03} — Pending'
+page_no=st.selectbox('Source page (cover = 1)',range(1,total+1),format_func=page_label,key='reviewpage'+ed)
 raw=draft_page(ed,digest,page_no)
 old=state['pages'].get(str(page_no)); current=old['rows'] if old else raw
 c1,c2=st.columns([3,2]);c1.image(source_image(str(path),digest,page_no),caption='Original source image — inspect the full page, including footnotes, colors and merged cells.')
@@ -334,7 +359,9 @@ if saved:
     # Drop fully empty grid placeholders, but never silently remove partially filled rows.
     records=[r for r in records if any(v.strip() for v in r.values())]
     new=update_page(state,ed,page_no,records,cls,notes);save(ed,state);invalidate_publication();st.rerun()
-if old:
+if old and old.get('ignored'):
+    st.info('This page is marked out of scope (no extracted instruction/data-type rows). It does not need three passes. Save corrections above to return it to the normal review flow.')
+elif old:
     done=checks(old);errors=validate_page(ed,old)
     st.markdown('**Review status**')
     for i,desc in enumerate(PASSES,1):
