@@ -6,10 +6,10 @@ import pymupdf as fitz
 from extract import SOURCES,CPUS,LANGS,run,render_page
 from review import (DATA,PASSES,MARKS,manual,current_digest,load,save,read_json,update_page,checks,validate_page,approve,coverage,publish_all,publication_valid,invalidate_publication,clear_source_cache,set_ignored,ignored_pages)
 from search import ranked,exact_command
-from queries import parse_mnemonics,batch_results,citation,row_boxes,table_columns,MISSING
+from queries import parse_mnemonics,batch_results,citation,row_boxes,table_columns,MISSING,cpu_delta_rows
 from readiness import readiness_rows,readiness_summary,next_unfinished,STATUS_ORDER
 
-APP_VERSION='1.4.0'
+APP_VERSION='1.5.0'
 
 st.set_page_config(page_title='SIMATIC | Instruction Atlas',page_icon='⚙️',layout='wide')
 st.markdown('''<style>
@@ -150,8 +150,8 @@ def source_evidence(r):
 
 with st.sidebar:
     st.header('Instruction Atlas')
-    page=st.radio('Workspace',['Instruction explorer','Batch compatibility check','Compare versions','Import & 3-pass review','Manual library'],label_visibility='collapsed')
-    if page in ('Instruction explorer','Batch compatibility check','Compare versions'):
+    page=st.radio('Workspace',['Instruction explorer','Batch compatibility check','CPU migration check','Compare versions','Import & 3-pass review','Manual library'],label_visibility='collapsed')
+    if page in ('Instruction explorer','Batch compatibility check','CPU migration check','Compare versions'):
         published=current_publication()
         if published:st.success('Verified 3/3 release loaded.')
         else:st.warning('Draft mode — no verified release.')
@@ -176,7 +176,7 @@ if page=='Manual library':
             if p.exists(): st.download_button('Download local PDF',p.read_bytes(),p.name,'application/pdf',key='manual'+key)
     st.stop()
 
-if page in ['Instruction explorer','Batch compatibility check','Compare versions']:
+if page in ['Instruction explorer','Batch compatibility check','CPU migration check','Compare versions']:
     if published:
         st.success('3/3 review recorded for every source page. Local PDF, review and CSV fingerprints match.')
         rows=final_data()
@@ -224,6 +224,28 @@ if page in ['Instruction explorer','Batch compatibility check','Compare versions
         st.download_button('Export batch report with citations',csv_bytes(pd.DataFrame(out)),'batch_compatibility.csv','text/csv')
         k=st.selectbox('Inspect result',range(len(out)),format_func=lambda i:f"{out[i]['input']} · {out[i]['edition']} · {str(out[i].get('description',''))[:70]}")
         source_evidence(out[k])
+    elif page=='CPU migration check':
+        st.subheader('CPU migration check')
+        st.caption('Rows with a positive source marker on one CPU and no positive marker on the other. Blank/— is not proof of unsupported; restricted marks stay visible.')
+        c1,c2,c3=st.columns(3)
+        source_cpu=c1.selectbox('Source CPU',CPUS)
+        targets=[c for c in CPUS if c!=source_cpu]
+        target_default='S7-1500' if 'S7-1500' in targets else targets[0]
+        target_cpu=c2.selectbox('Target CPU',targets,index=targets.index(target_default))
+        editions=c3.multiselect('Manual editions',list(SOURCES),default=list(SOURCES),format_func=lambda x:SOURCES[x]['title'])
+        direction=st.radio('Direction',['Source only','Target only','Both'],horizontal=True)
+        dmap={'Source only':'source only','Target only':'target only','Both':'both'}
+        out=cpu_delta_rows(rows,source_cpu,target_cpu,editions,dmap[direction])
+        source_only=sum(1 for r in out if r['delta']=='Source only');target_only=sum(1 for r in out if r['delta']=='Target only')
+        c1,c2,c3=st.columns(3);c1.metric('Rows',len(out));c2.metric('Source only',source_only);c3.metric('Target only',target_only)
+        if out:
+            cols=['delta','edition','review','description','group',source_cpu,target_cpu,'LAD','STL','SCL','notes','page']
+            show_table(out,cols)
+            st.download_button('Export CPU migration report with citations',csv_bytes(pd.DataFrame(out)),'cpu_migration.csv','text/csv')
+            k=st.selectbox('Inspect result',range(len(out)),format_func=lambda i:f"{out[i]['delta']} · {out[i]['edition']} · p{out[i].get('page')} · {str(out[i].get('description',''))[:60]}")
+            source_evidence(out[k])
+        else:st.info('No differences for this CPU pair/direction. This does not prove full compatibility.')
+        st.caption('2025 uses a shared S7-1500 / G2 column; interpret it with source notes. A positive source marker includes ✓, (✓), ☑, 1500 only and T only.')
     else:
         st.subheader('Compare across manual versions')
         st.caption('Choose a fuzzy search result, then compare the exact mnemonic. Not listed ≠ unsupported. A publication date is not a release date.')

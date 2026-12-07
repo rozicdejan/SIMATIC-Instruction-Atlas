@@ -144,6 +144,43 @@ def row_boxes(row, raw_rows=()):
     return unique[:12]
 
 
+def cpu_delta_rows(rows, source, target, editions=None, direction='source only'):
+    """Rows where one CPU has a positive mark and the other does not.
+
+    This is source evidence, not proof of unsupported status: a blank/— cell
+    still needs interpretation against the original manual.
+    """
+    if source == target:
+        return []
+    editions = list(editions or SOURCES)
+    want_source = direction in ('source only', 'both')
+    want_target = direction in ('target only', 'both')
+    out = []
+    seen = set()
+    for row in rows:
+        ed = row.get('edition')
+        if ed not in editions or ed not in SOURCES:
+            continue
+        cpus = SOURCES[ed]['cpus']
+        if source not in cpus or target not in cpus:
+            continue
+        source_mark = row.get(source, '')
+        target_mark = row.get(target, '')
+        delta = None
+        if want_source and source_mark in POSITIVE and target_mark not in POSITIVE:
+            delta = 'Source only'
+        elif want_target and target_mark in POSITIVE and source_mark not in POSITIVE:
+            delta = 'Target only'
+        if not delta:
+            continue
+        key = (ed, row.get('page'), row.get('description'), source_mark, target_mark, delta)
+        if key in seen:
+            continue
+        seen.add(key)
+        out.append(dict(row, delta=delta, citation=citation(row)))
+    return sorted(out, key=lambda r: (r['edition'], int(r.get('page') or 0)))
+
+
 def table_columns():
     return ['input', 'edition', 'review', 'description', 'group', *CPUS, *LANGS,
             'introduced_tia', 'notes', 'page']

@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.5.0 — 2026-12-07
+
+- Added **CPU migration check**: compare a source and target CPU and list rows
+  where one has a positive source marker and the other does not.
+- Supports source-only, target-only and both directions, citations, source
+  highlighting and CSV export.
+- Explicitly keeps restricted markers visible; blank/— is not treated as proof
+  of unsupported status.
+- Added migration tests; test suite is now 50 tests.
+
 ## 1.4.0 — 2026-12-07
 
 - Added a repeatable **machine audit**: runs twice, compares input digests,
