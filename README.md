@@ -39,6 +39,10 @@ not a data or review error. The server file watcher is disabled in
 `.streamlit/config.toml` to reduce this; local auto-reload can be enabled with
 `streamlit run app.py --server.fileWatcherType=auto`.
 
+Streamlit Cloud resets the container on reboot. Review state
+(`data/review_*.json`) and published CSVs are local files; commit them (for
+example with `git add -f`) if the web deployment must keep the reviewed state.
+
 ## Commands
 
 - `python export_markdown.py draft` — raw draft Markdown per PDF page, with two native text extractions, detected table geometry and JSON glyph/colour evidence. No guessed CPU assignments. Not for production decisions.

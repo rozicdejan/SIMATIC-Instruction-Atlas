@@ -1,0 +1,69 @@
+{
+  "source_sha256": "19d8b819fcede957cf281b4b363f66c36399f5939fa9227cba62996ff5ef43bd",
+  "pages": {
+    "1": {
+      "rows": [],
+      "classification": "No relevant tables",
+      "notes": "Auto-detected: page has no extracted instruction/data-type rows; excluded from 3-pass review.",
+      "passes": [],
+      "ignored": true,
+      "scope_reason": "Auto-detected: page has no extracted instruction/data-type rows; excluded from 3-pass review."
+    },
+    "2": {
+      "rows": [],
+      "classification": "No relevant tables",
+      "notes": "Auto-detected: page has no extracted instruction/data-type rows; excluded from 3-pass review.",
+      "passes": [],
+      "ignored": true,
+      "scope_reason": "Auto-detected: page has no extracted instruction/data-type rows; excluded from 3-pass review."
+    },
+    "3": {
+      "rows": [],
+      "classification": "No relevant tables",
+      "notes": "Auto-detected: page has no extracted instruction/data-type rows; excluded from 3-pass review.",
+      "passes": [],
+      "ignored": true,
+      "scope_reason": "Auto-detected: page has no extracted instruction/data-type rows; excluded from 3-pass review."
+    },
+    "4": {
+      "rows": [],
+      "classification": "No relevant tables",
+      "notes": "Auto-detected: page has no extracted instruction/data-type rows; excluded from 3-pass review.",
+      "passes": [],
+      "ignored": true,
+      "scope_reason": "Auto-detected: page has no extracted instruction/data-type rows; excluded from 3-pass review."
+    },
+    "5": {
+      "rows": [],
+      "classification": "No relevant tables",
+      "notes": "Auto-detected: page has no extracted instruction/data-type rows; excluded from 3-pass review.",
+      "passes": [],
+      "ignored": true,
+      "scope_reason": "Auto-detected: page has no extracted instruction/data-type rows; excluded from 3-pass review."
+    },
+    "6": {
+      "rows": [],
+      "classification": "No relevant tables",
+      "notes": "Auto-detected: page has no extracted instruction/data-type rows; excluded from 3-pass review.",
+      "passes": [],
+      "ignored": true,
+      "scope_reason": "Auto-detected: page has no extracted instruction/data-type rows; excluded from 3-pass review."
+    },
+    "7": {
+      "rows": [],
+      "classification": "No relevant tables",
+      "notes": "Auto-detected: page has no extracted instruction/data-type rows; excluded from 3-pass review.",
+      "passes": [],
+      "ignored": true,
+      "scope_reason": "Auto-detected: page has no extracted instruction/data-type rows; excluded from 3-pass review."
+    },
+    "8": {
+      "rows": [],
+      "classification": "No relevant tables",
+      "notes": "Auto-detected: page has no extracted instruction/data-type rows; excluded from 3-pass review.",
+      "passes": [],
+      "ignored": true,
+      "scope_reason": "Auto-detected: page has no extracted instruction/data-type rows; excluded from 3-pass review."
+    }
+  }
+}
