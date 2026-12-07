@@ -7,8 +7,9 @@ from extract import SOURCES,CPUS,LANGS,run,render_page
 from review import (DATA,PASSES,MARKS,manual,current_digest,load,save,read_json,update_page,checks,validate_page,approve,coverage,publish_all,publication_valid,invalidate_publication,clear_source_cache)
 from search import ranked,exact_command
 from queries import parse_mnemonics,batch_results,citation,row_boxes,table_columns,MISSING
+from readiness import readiness_rows,readiness_summary,next_unfinished,STATUS_ORDER
 
-APP_VERSION='1.1.0'
+APP_VERSION='1.2.0'
 
 st.set_page_config(page_title='SIMATIC | Instruction Atlas',page_icon='⚙️',layout='wide')
 st.markdown('''<style>
@@ -64,7 +65,7 @@ def audit_data(ed,digest):
 
 def state_token():
     paths=[DATA/'publication.json',DATA/'instructions_all.csv']
-    for ed in SOURCES:paths+=[DATA/f'review_{ed}.json',DATA/f'instructions_{ed}.csv',manual(ed)]
+    for ed in SOURCES:paths+=[DATA/f'review_{ed}.json',DATA/f'audit_{ed}.json',DATA/f'instructions_{ed}.csv',manual(ed)]
     return tuple((str(p),p.stat().st_mtime_ns,p.stat().st_size) if p.exists() else (str(p),0,0) for p in paths)
 
 @st.cache_data(show_spinner=False)
@@ -78,6 +79,14 @@ def load_state(ed,digest,review_mtime): return load(ed)
 def current_state(ed):
     digest=current_digest(ed); p=DATA/f'review_{ed}.json'
     return load_state(ed,digest,p.stat().st_mtime_ns if p.exists() else 0)
+
+@st.cache_data(show_spinner=False)
+def readiness_cached(token):
+    states={key:current_state(key) for key in SOURCES}
+    audits={key:audit_data(key,current_digest(key)) for key in SOURCES}
+    return readiness_rows(list(SOURCES),states,audits)
+
+def current_readiness(): return readiness_cached(state_token())
 
 @st.cache_data(show_spinner=False)
 def manual_check(ed,digest,size,mtime):
@@ -173,7 +182,7 @@ if page in ['Instruction explorer','Batch compatibility check','Compare versions
         rows=final_data()
     else:
         st.error('DRAFT DATA — no verified release exists. Every row below is an unverified extraction; do not use it for engineering decisions.')
-        st.caption('Draft rows are shown automatically. Complete Import & 3-pass review to publish a verified release.')
+        st.caption('Draft rows are shown automatically. Complete Import & 3-pass review → Review readiness to publish a verified release.')
         rows=[r for key in SOURCES for r in draft_data(key)]
     if not rows:st.info('No extracted rows yet. Add the original PDFs and run extraction in Import & 3-pass review.');st.stop()
     if page=='Instruction explorer':
@@ -263,6 +272,18 @@ if st.button('Publish all final CSVs',type='primary',disabled=allgood!=alltotal)
 if current_publication():
     st.download_button('Download complete verified CSV',(DATA/'instructions_all.csv').read_bytes(),'instructions_all.csv','text/csv')
     for key in SOURCES:st.download_button('Download '+key,(DATA/f'instructions_{key}.csv').read_bytes(),f'instructions_{key}.csv','text/csv',key='download'+key)
+states={key:current_state(key) for key in SOURCES}
+readiness=current_readiness()
+summary=readiness_summary(readiness)
+st.subheader('Review readiness')
+c1,c2,c3=st.columns(3);c1.metric('Source pages',summary['total']);c2.metric('3/3 done',summary['done']);c3.metric('Remaining',summary['total']-summary['done'])
+counts=pd.DataFrame([{'status':s,'pages':summary['counts'].get(s,0)} for s in STATUS_ORDER])
+st.table(counts)
+st.caption('This dashboard only reports readiness; it does not approve pages. A page needs three recorded passes before the release can be published.')
+with st.expander('Pages needing attention',expanded=False):
+    issues=[r for r in readiness if r['status']!='3/3 done']
+    st.dataframe(pd.DataFrame(issues),hide_index=True,width='stretch',height=400)
+    st.download_button('Download readiness report',csv_bytes(pd.DataFrame(readiness)),'review_readiness.csv','text/csv')
 path=manual(ed);st.code('manuals/'+path.name,language=None)
 if not path.exists():
     up=st.file_uploader('Add original Siemens PDF',type=['pdf'],key=ed)
@@ -284,6 +305,11 @@ audit=audit_data(ed,digest)
 if not audit:st.warning('Run extraction first to validate the edition and produce a page audit.');st.stop()
 with st.expander('All-page extraction audit'):st.dataframe(pd.DataFrame(audit),hide_index=True,width='stretch',height=400)
 state=current_state(ed);good,total=coverage(ed,state)
+jump=st.session_state.pop('jump'+ed,None)
+if jump is not None:st.session_state['reviewpage'+ed]=jump
+target=next_unfinished(ed,state,st.session_state.get('reviewpage'+ed,1))
+if target and st.button(f'Jump to next unfinished page (p{target})'):
+    st.session_state['reviewpage'+ed]=target;st.rerun()
 page_no=st.selectbox('Source page (cover = 1)',range(1,total+1),format_func=lambda p:f'{p:03} — {"3/3 OK" if p in good else str(len(checks(state["pages"][str(p)])))+"/3" if str(p) in state["pages"] else "Pending"}',key='reviewpage'+ed)
 raw=draft_page(ed,digest,page_no)
 old=state['pages'].get(str(page_no)); current=old['rows'] if old else raw
@@ -323,7 +349,12 @@ if old:
         if ok:
             if not agree:st.error('Perform and confirm the independent comparison first.')
             else:
-                try:approve(state,ed,page_no,len(done)+1,reviewer);save(ed,state);invalidate_publication();st.rerun()
+                try:
+                    approve(state,ed,page_no,len(done)+1,reviewer);save(ed,state);invalidate_publication()
+                    if len(checks(state['pages'][str(page_no)]))==3:
+                        nxt=next_unfinished(ed,state,page_no)
+                        if nxt:st.session_state['jump'+ed]=nxt
+                    st.rerun()
                 except ValueError as e:st.error(str(e))
     else:st.success('3/3 review recorded for this exact page revision.')
 else:st.info('Save the page, correct or add all missing rows, then perform three distinct reviews.')

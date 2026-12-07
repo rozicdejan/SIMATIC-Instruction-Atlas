@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.2.0 — 2026-12-07
+
+- Added **Review readiness** dashboard: automatic checks for all source pages,
+  status counts, issues/audit notes, CSV export and a jump-to-next-unfinished action.
+- Added automatic advance to the next unfinished page after the third pass.
+- Cached readiness calculation by source/review/audit file fingerprints.
+- The DRAFT banner still requires a full 3/3 review and published release; the
+  dashboard never approves pages automatically.
+
 ## 1.1.0 — 2026-12-07
 
 - Added **Batch compatibility check**: paste mnemonics and get an exact-match

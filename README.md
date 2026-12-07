@@ -6,7 +6,7 @@ Place the four original PDFs in the existing `manuals/` directory, using names f
 
 Install the existing requirements, or for standalone draft mode: `python -m pip install pdfplumber pymupdf`.
 
-## Web app (v1.1.0)
+## Web app (v1.2.0)
 
 Run from this directory:
 
@@ -22,7 +22,8 @@ changes its SHA-256 and invalidates draft rows, review state and publication.
 - **Batch compatibility check** — paste mnemonics and compare exact matches across editions.
 - **Source evidence** — highlighted row in the original PDF and a copyable citation.
 - **Compare versions** — exact-mnemonic comparison across the four reference editions.
-- **Import & 3-pass review** — source import status, extraction audit, page review.
+- **Import & 3-pass review** — source import status, extraction audit, page review,
+  and a **Review readiness** dashboard with issues and next-page navigation.
 - **Manual library** — local file validation (page count and cover date).
 
 Draft data is always labelled `DRAFT`; a verified release is used automatically
