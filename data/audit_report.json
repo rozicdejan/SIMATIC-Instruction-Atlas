@@ -1,0 +1,199 @@
+{
+  "generated_utc": "2026-12-07T09:53:07.920456+00:00",
+  "stable": true,
+  "digest": "0575573d3e78c6bc36ec05b7687478043d48a09b278fa90ab688adde1a0de97a",
+  "errors": [],
+  "warnings": [
+    "2017-12: 1 unresolved CPU/language cell(s) need human interpretation",
+    "2017-12: 44 restricted row(s) without row notes (page notes may cover this)",
+    "2017-12: 152 row(s) without any CPU marker",
+    "2017-12: 6 table-scope page(s) with zero extracted rows",
+    "2021-05: 7 unresolved CPU/language cell(s) need human interpretation",
+    "2021-05: 129 restricted row(s) without row notes (page notes may cover this)",
+    "2021-05: 3 row(s) without any CPU marker",
+    "2021-05: 16 table-scope page(s) with zero extracted rows",
+    "2022-11: 7 unresolved CPU/language cell(s) need human interpretation",
+    "2022-11: 125 restricted row(s) without row notes (page notes may cover this)",
+    "2022-11: 3 row(s) without any CPU marker",
+    "2022-11: 17 table-scope page(s) with zero extracted rows",
+    "2025-02: 29 unresolved CPU/language cell(s) need human interpretation",
+    "2025-02: 22 row(s) without any CPU marker",
+    "2025-02: 30 table-scope page(s) with zero extracted rows"
+  ],
+  "per_edition": {
+    "2017-12": {
+      "rows": 947,
+      "source_pages": 88,
+      "audit_pages": 88,
+      "draft_pages": 74,
+      "ignored_pages": 8,
+      "duplicates": 0,
+      "unresolved": 1,
+      "restricted_without_row_notes": 44,
+      "no_cpu": 152,
+      "empty_pages": [
+        62,
+        63,
+        64,
+        65,
+        66,
+        88
+      ],
+      "review_error_pages": [],
+      "row_digest": "e8737facafcb75678683926e9b59600f37f7f15ebd2b49d03c9fe68ea864e4ae",
+      "audit_digest": "9cf4b0bcb931666fcf4c48e2584176b72353dddb5c8d101b47a4d310b9072be7",
+      "errors": [],
+      "warnings": [
+        "1 unresolved CPU/language cell(s) need human interpretation",
+        "44 restricted row(s) without row notes (page notes may cover this)",
+        "152 row(s) without any CPU marker",
+        "6 table-scope page(s) with zero extracted rows"
+      ]
+    },
+    "2021-05": {
+      "rows": 863,
+      "source_pages": 118,
+      "audit_pages": 118,
+      "draft_pages": 94,
+      "ignored_pages": 8,
+      "duplicates": 0,
+      "unresolved": 7,
+      "restricted_without_row_notes": 129,
+      "no_cpu": 3,
+      "empty_pages": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        115,
+        116,
+        117,
+        118
+      ],
+      "review_error_pages": [],
+      "row_digest": "1695a3f0fbbbbc657d6b8822e1933aba7d1c9ef299768aa7b5d4378e47466200",
+      "audit_digest": "2c19468dd29df97cec8dbed2eb378bf10e4ee80d682d1c78ab00c012f17679c9",
+      "errors": [],
+      "warnings": [
+        "7 unresolved CPU/language cell(s) need human interpretation",
+        "129 restricted row(s) without row notes (page notes may cover this)",
+        "3 row(s) without any CPU marker",
+        "16 table-scope page(s) with zero extracted rows"
+      ]
+    },
+    "2022-11": {
+      "rows": 871,
+      "source_pages": 130,
+      "audit_pages": 130,
+      "draft_pages": 105,
+      "ignored_pages": 8,
+      "duplicates": 0,
+      "unresolved": 7,
+      "restricted_without_row_notes": 125,
+      "no_cpu": 3,
+      "empty_pages": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        127,
+        128,
+        129,
+        130
+      ],
+      "review_error_pages": [],
+      "row_digest": "fe20fb1a6322a3571a512510c46b1d36933b72f2d7af827f868eadd61c348735",
+      "audit_digest": "f2f282c1a617e782ca0799b970fe5620cd0b9f2938e8e08d953c1eba7369a06e",
+      "errors": [],
+      "warnings": [
+        "7 unresolved CPU/language cell(s) need human interpretation",
+        "125 restricted row(s) without row notes (page notes may cover this)",
+        "3 row(s) without any CPU marker",
+        "17 table-scope page(s) with zero extracted rows"
+      ]
+    },
+    "2025-02": {
+      "rows": 786,
+      "source_pages": 138,
+      "audit_pages": 138,
+      "draft_pages": 100,
+      "ignored_pages": 8,
+      "duplicates": 0,
+      "unresolved": 29,
+      "restricted_without_row_notes": 0,
+      "no_cpu": 22,
+      "empty_pages": [
+        9,
+        53,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        133,
+        134,
+        135,
+        136,
+        137,
+        138
+      ],
+      "review_error_pages": [],
+      "row_digest": "c55a2123cd5b70645f4af4c8d6159c7a6ee1a7d55186fc06a1627bd87ab29521",
+      "audit_digest": "af23c5bd0b368b8a4f4a6359d7b9029cb874e50933b0dfa75de042519c88c834",
+      "errors": [],
+      "warnings": [
+        "29 unresolved CPU/language cell(s) need human interpretation",
+        "22 row(s) without any CPU marker",
+        "30 table-scope page(s) with zero extracted rows"
+      ]
+    }
+  },
+  "changes_since_last_run": {
+    "2017-12": {
+      "status": "unchanged"
+    },
+    "2021-05": {
+      "status": "unchanged"
+    },
+    "2022-11": {
+      "status": "unchanged"
+    },
+    "2025-02": {
+      "status": "unchanged"
+    }
+  }
+}

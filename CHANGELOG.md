@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.4.0 — 2026-12-07
+
+- Added a repeatable **machine audit**: runs twice, compares input digests,
+  reports duplicates, unresolved cells, coverage gaps and source sizes, and
+  writes `data/audit_report.json`.
+- Added a **Machine audit** panel to the Import page (no approval; human 3-pass
+  review remains mandatory).
+- Fixed 2017 LAD/FBD split-body extraction and removed exact duplicate rows.
+- Fixed validation so a legitimate `?=` mnemonic is not treated as an
+  unresolved cell, and page notes can explain restricted marks.
+- 2017 draft rows reduced from 996 to 947 after duplicate removal.
+- Audit result: stable twice, 0 errors, 15 warnings; official PDF sizes match.
+- Added tests for audit helpers and `?=` validation.
+
 ## 1.3.0 — 2026-12-07
 
 - Added **Out of scope** pages: zero-row pages can be detected and explicitly

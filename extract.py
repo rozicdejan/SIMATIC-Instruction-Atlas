@@ -188,7 +188,11 @@ def extract_pdf(path,edition):
                             # If a merged header has a split body, divide its horizontal span.
                             # Header LAD/FBD/STL does not imply equal physical subdivisions: flag for review.
                             matches=[c for c in band if c[2]>hb[0]+2 and c[0]<hb[2]-2]
-                            if len(names)>1 and len(matches)>1:
+                            if len(names)>1 and len(matches)>=len(names):
+                                # A merged LAD/FBD header can have one body cell per language.
+                                for name,match in zip(names,sorted(matches,key=lambda c:c[0])):
+                                    data[name]=row_text(page,match) or '—'
+                            elif len(names)>1 and len(matches)>1:
                                 for name in names: data[name]='? split cell; see source'
                                 notes.append('Combined language header has split body cells')
                             else:
@@ -203,6 +207,16 @@ def extract_pdf(path,edition):
                 if not result: issues.append('No instruction/data-type rows recognised; inspect full page (appendix, nonstandard layout or extraction failure).')
             except Exception as e:
                 issues.append(f'{type(e).__name__}: {e}')
+            if result:
+                seen=set(); unique=[]
+                for r in result:
+                    key=(r.get('section',''),r.get('group',''),r.get('kind',''),r.get('description',''),
+                         tuple(r.get(c,'') for c in src['cpus']),tuple(r.get(l,'') for l in LANGS))
+                    if key in seen: continue
+                    seen.add(key); unique.append(r)
+                if len(unique)!=len(result):
+                    issues.append(f'Removed {len(result)-len(unique)} exact duplicate row(s)')
+                result=unique
             out.extend(result)
             audit.append(dict(edition=edition,page=pageno,rows=len(result),status='needs review',sha256=digest,notes='; '.join(issues)))
             page.close()

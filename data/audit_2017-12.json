@@ -90,10 +90,10 @@
   {
     "edition": "2017-12",
     "page": 12,
-    "rows": 19,
+    "rows": 13,
     "status": "needs review",
     "sha256": "fb9d4e0231bffb828621703a1c23308ff92c4bf3860524ac604a4e56e6f18ff1",
-    "notes": ""
+    "notes": "Removed 6 exact duplicate row(s)"
   },
   {
     "edition": "2017-12",
@@ -122,10 +122,10 @@
   {
     "edition": "2017-12",
     "page": 16,
-    "rows": 16,
+    "rows": 15,
     "status": "needs review",
     "sha256": "fb9d4e0231bffb828621703a1c23308ff92c4bf3860524ac604a4e56e6f18ff1",
-    "notes": ""
+    "notes": "Removed 1 exact duplicate row(s)"
   },
   {
     "edition": "2017-12",
@@ -154,26 +154,26 @@
   {
     "edition": "2017-12",
     "page": 20,
-    "rows": 20,
+    "rows": 18,
     "status": "needs review",
     "sha256": "fb9d4e0231bffb828621703a1c23308ff92c4bf3860524ac604a4e56e6f18ff1",
-    "notes": ""
+    "notes": "Removed 2 exact duplicate row(s)"
   },
   {
     "edition": "2017-12",
     "page": 21,
-    "rows": 19,
+    "rows": 18,
     "status": "needs review",
     "sha256": "fb9d4e0231bffb828621703a1c23308ff92c4bf3860524ac604a4e56e6f18ff1",
-    "notes": ""
+    "notes": "Removed 1 exact duplicate row(s)"
   },
   {
     "edition": "2017-12",
     "page": 22,
-    "rows": 14,
+    "rows": 13,
     "status": "needs review",
     "sha256": "fb9d4e0231bffb828621703a1c23308ff92c4bf3860524ac604a4e56e6f18ff1",
-    "notes": ""
+    "notes": "Removed 1 exact duplicate row(s)"
   },
   {
     "edition": "2017-12",
@@ -210,10 +210,10 @@
   {
     "edition": "2017-12",
     "page": 27,
-    "rows": 19,
+    "rows": 18,
     "status": "needs review",
     "sha256": "fb9d4e0231bffb828621703a1c23308ff92c4bf3860524ac604a4e56e6f18ff1",
-    "notes": "Table 1 row 8: empty description; Table 1 row 9: empty description"
+    "notes": "Table 1 row 8: empty description; Table 1 row 9: empty description; Removed 1 exact duplicate row(s)"
   },
   {
     "edition": "2017-12",
@@ -234,10 +234,10 @@
   {
     "edition": "2017-12",
     "page": 30,
-    "rows": 17,
+    "rows": 16,
     "status": "needs review",
     "sha256": "fb9d4e0231bffb828621703a1c23308ff92c4bf3860524ac604a4e56e6f18ff1",
-    "notes": ""
+    "notes": "Removed 1 exact duplicate row(s)"
   },
   {
     "edition": "2017-12",
@@ -338,10 +338,10 @@
   {
     "edition": "2017-12",
     "page": 43,
-    "rows": 15,
+    "rows": 14,
     "status": "needs review",
     "sha256": "fb9d4e0231bffb828621703a1c23308ff92c4bf3860524ac604a4e56e6f18ff1",
-    "notes": ""
+    "notes": "Removed 1 exact duplicate row(s)"
   },
   {
     "edition": "2017-12",
@@ -354,10 +354,10 @@
   {
     "edition": "2017-12",
     "page": 45,
-    "rows": 16,
+    "rows": 15,
     "status": "needs review",
     "sha256": "fb9d4e0231bffb828621703a1c23308ff92c4bf3860524ac604a4e56e6f18ff1",
-    "notes": ""
+    "notes": "Removed 1 exact duplicate row(s)"
   },
   {
     "edition": "2017-12",
@@ -378,10 +378,10 @@
   {
     "edition": "2017-12",
     "page": 48,
-    "rows": 16,
+    "rows": 15,
     "status": "needs review",
     "sha256": "fb9d4e0231bffb828621703a1c23308ff92c4bf3860524ac604a4e56e6f18ff1",
-    "notes": ""
+    "notes": "Removed 1 exact duplicate row(s)"
   },
   {
     "edition": "2017-12",
@@ -410,10 +410,10 @@
   {
     "edition": "2017-12",
     "page": 52,
-    "rows": 7,
+    "rows": 6,
     "status": "needs review",
     "sha256": "fb9d4e0231bffb828621703a1c23308ff92c4bf3860524ac604a4e56e6f18ff1",
-    "notes": ""
+    "notes": "Removed 1 exact duplicate row(s)"
   },
   {
     "edition": "2017-12",
@@ -458,26 +458,26 @@
   {
     "edition": "2017-12",
     "page": 58,
-    "rows": 15,
+    "rows": 12,
     "status": "needs review",
     "sha256": "fb9d4e0231bffb828621703a1c23308ff92c4bf3860524ac604a4e56e6f18ff1",
-    "notes": "Table 1 row 10: empty description; Table 1 row 11: empty description; Table 1 row 14: empty description; Table 1 row 15: empty description; Table 1 row 17: empty description; Table 1 row 18: empty description; Table 1 row 19: empty description"
+    "notes": "Table 1 row 10: empty description; Table 1 row 11: empty description; Table 1 row 14: empty description; Table 1 row 15: empty description; Table 1 row 17: empty description; Table 1 row 18: empty description; Table 1 row 19: empty description; Removed 3 exact duplicate row(s)"
   },
   {
     "edition": "2017-12",
     "page": 59,
-    "rows": 23,
+    "rows": 17,
     "status": "needs review",
     "sha256": "fb9d4e0231bffb828621703a1c23308ff92c4bf3860524ac604a4e56e6f18ff1",
-    "notes": "Table 1 row 17: empty description; Table 1 row 18: empty description; Table 1 row 21: empty description; Table 1 row 22: empty description"
+    "notes": "Table 1 row 17: empty description; Table 1 row 18: empty description; Table 1 row 21: empty description; Table 1 row 22: empty description; Removed 6 exact duplicate row(s)"
   },
   {
     "edition": "2017-12",
     "page": 60,
-    "rows": 23,
+    "rows": 19,
     "status": "needs review",
     "sha256": "fb9d4e0231bffb828621703a1c23308ff92c4bf3860524ac604a4e56e6f18ff1",
-    "notes": ""
+    "notes": "Removed 4 exact duplicate row(s)"
   },
   {
     "edition": "2017-12",
@@ -530,10 +530,10 @@
   {
     "edition": "2017-12",
     "page": 67,
-    "rows": 10,
+    "rows": 8,
     "status": "needs review",
     "sha256": "fb9d4e0231bffb828621703a1c23308ff92c4bf3860524ac604a4e56e6f18ff1",
-    "notes": ""
+    "notes": "Removed 2 exact duplicate row(s)"
   },
   {
     "edition": "2017-12",
@@ -554,58 +554,58 @@
   {
     "edition": "2017-12",
     "page": 70,
-    "rows": 18,
+    "rows": 17,
     "status": "needs review",
     "sha256": "fb9d4e0231bffb828621703a1c23308ff92c4bf3860524ac604a4e56e6f18ff1",
-    "notes": ""
+    "notes": "Removed 1 exact duplicate row(s)"
   },
   {
     "edition": "2017-12",
     "page": 71,
-    "rows": 19,
+    "rows": 15,
     "status": "needs review",
     "sha256": "fb9d4e0231bffb828621703a1c23308ff92c4bf3860524ac604a4e56e6f18ff1",
-    "notes": ""
+    "notes": "Removed 4 exact duplicate row(s)"
   },
   {
     "edition": "2017-12",
     "page": 72,
-    "rows": 9,
+    "rows": 7,
     "status": "needs review",
     "sha256": "fb9d4e0231bffb828621703a1c23308ff92c4bf3860524ac604a4e56e6f18ff1",
-    "notes": ""
+    "notes": "Removed 2 exact duplicate row(s)"
   },
   {
     "edition": "2017-12",
     "page": 73,
-    "rows": 24,
+    "rows": 20,
     "status": "needs review",
     "sha256": "fb9d4e0231bffb828621703a1c23308ff92c4bf3860524ac604a4e56e6f18ff1",
-    "notes": ""
+    "notes": "Removed 4 exact duplicate row(s)"
   },
   {
     "edition": "2017-12",
     "page": 74,
-    "rows": 14,
+    "rows": 13,
     "status": "needs review",
     "sha256": "fb9d4e0231bffb828621703a1c23308ff92c4bf3860524ac604a4e56e6f18ff1",
-    "notes": ""
+    "notes": "Removed 1 exact duplicate row(s)"
   },
   {
     "edition": "2017-12",
     "page": 75,
-    "rows": 20,
+    "rows": 19,
     "status": "needs review",
     "sha256": "fb9d4e0231bffb828621703a1c23308ff92c4bf3860524ac604a4e56e6f18ff1",
-    "notes": "Table 1 row 3: empty description; Table 1 row 8: empty description"
+    "notes": "Table 1 row 3: empty description; Table 1 row 8: empty description; Removed 1 exact duplicate row(s)"
   },
   {
     "edition": "2017-12",
     "page": 76,
-    "rows": 18,
+    "rows": 15,
     "status": "needs review",
     "sha256": "fb9d4e0231bffb828621703a1c23308ff92c4bf3860524ac604a4e56e6f18ff1",
-    "notes": "Table 1 row 16: empty description; Table 1 row 21: empty description"
+    "notes": "Table 1 row 16: empty description; Table 1 row 21: empty description; Removed 3 exact duplicate row(s)"
   },
   {
     "edition": "2017-12",
@@ -634,10 +634,10 @@
   {
     "edition": "2017-12",
     "page": 80,
-    "rows": 11,
+    "rows": 10,
     "status": "needs review",
     "sha256": "fb9d4e0231bffb828621703a1c23308ff92c4bf3860524ac604a4e56e6f18ff1",
-    "notes": ""
+    "notes": "Removed 1 exact duplicate row(s)"
   },
   {
     "edition": "2017-12",

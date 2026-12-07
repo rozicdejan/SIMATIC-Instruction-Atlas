@@ -43,6 +43,10 @@ class ReviewTests(unittest.TestCase):
         self.assertEqual(review.coverage('test',self.state),([1],2))
         with self.assertRaises(ValueError):review.approve(self.state,'test',1,1,'A')
 
+    def test_question_equals_is_a_valid_language_mnemonic(self):
+        p=self.page();p['rows'][0]['LAD']='';p['rows'][0]['SCL']='?='
+        self.assertEqual(review.validate_page('test',p),[])
+
     def test_page_with_rows_cannot_be_ignored(self):
         self.page()
         with self.assertRaises(ValueError):review.set_ignored(self.state,'test',[1],'x')

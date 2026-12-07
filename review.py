@@ -117,8 +117,8 @@ def validate_page(ed,page):
                 if r[cpu] not in MARKS: errors.append(f'Row {i}: unresolved or invalid {cpu} mark {r[cpu]!r}.')
             for cpu in set(CPUS)-set(SOURCES[ed]['cpus']):
                 if r[cpu]: errors.append(f'Row {i}: {cpu} is outside this edition’s source schema.')
-            if any(r[c] in {'(✓)','☑','1500 only','T only','nn'} for c in SOURCES[ed]['cpus']) and not r['notes'].strip(): errors.append(f'Row {i}: explain restricted marks in notes.')
-        if any(r[c].startswith('?') for c in LANGS): errors.append(f'Row {i}: unresolved language cell.')
+            if any(r[c] in {'(✓)','☑','1500 only','T only','nn'} for c in SOURCES[ed]['cpus']) and not (r['notes'].strip() or page['notes'].strip()): errors.append(f'Row {i}: explain restricted marks in row or page notes.')
+        if any(str(r[c]).startswith('? ') or str(r[c])=='?' for c in LANGS): errors.append(f'Row {i}: unresolved language cell.')
         if r['kind']=='instruction' and not any(r[c].strip() for c in LANGS): errors.append(f'Row {i}: no language evidence (use — for explicitly blank source cells).')
         if any(r[c] for c in ['introduced_tia','introduced_s7_1200_fw','introduced_s7_1500_fw','introduced_g2_fw']) and not r['version_evidence'].strip(): errors.append(f'Row {i}: introduction claim requires explicit source evidence.')
     return errors

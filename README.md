@@ -23,8 +23,9 @@ changes its SHA-256 and invalidates draft rows, review state and publication.
 - **Source evidence** — highlighted row in the original PDF and a copyable citation.
 - **Compare versions** — exact-mnemonic comparison across the four reference editions.
 - **Import & 3-pass review** — source import status, extraction audit, page review,
-  a **Review readiness** dashboard with issues and next-page navigation, and
-  explicit **Out of scope** handling for zero-row pages without instruction tables.
+  a **Review readiness** dashboard with issues and next-page navigation, explicit
+  **Out of scope** handling for zero-row pages, and a repeatable **Machine audit**
+  (two runs, digest comparison, no automatic approval).
 - **Manual library** — local file validation (page count and cover date).
 
 Draft data is always labelled `DRAFT`; a verified release is used automatically

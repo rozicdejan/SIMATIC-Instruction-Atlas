@@ -9,7 +9,7 @@ from search import ranked,exact_command
 from queries import parse_mnemonics,batch_results,citation,row_boxes,table_columns,MISSING
 from readiness import readiness_rows,readiness_summary,next_unfinished,STATUS_ORDER
 
-APP_VERSION='1.3.0'
+APP_VERSION='1.4.0'
 
 st.set_page_config(page_title='SIMATIC | Instruction Atlas',page_icon='⚙️',layout='wide')
 st.markdown('''<style>
@@ -303,6 +303,22 @@ with st.expander('Pages without instruction tables (auto-detect)',expanded=False
                 for ed2 in touched:save(ed2,states[ed2])
                 invalidate_publication();st.rerun()
     else:st.success('No zero-row pages remain in the review queue.')
+audit_report=read_json(DATA/'audit_report.json',{})
+st.subheader('Machine audit')
+if audit_report:
+    c1,c2,c3=st.columns(3);c1.metric('Stable','yes' if audit_report.get('stable') else 'no');c2.metric('Errors',len(audit_report.get('errors',[])));c3.metric('Warnings',len(audit_report.get('warnings',[])))
+    st.caption('Machine audit checks duplicates, unresolved cells, coverage and source sizes. It does not approve pages; human 3-pass review is still required.')
+    with st.expander('Latest machine audit details'):st.json(audit_report)
+else:st.info('No machine audit report yet. Run the audit below.')
+with st.expander('Run machine audit (no approval)',expanded=False):
+    remote=st.checkbox('Also check official Siemens PDF sizes (network)')
+    if st.button('Run machine audit twice'):
+        from audit_data import run_audit
+        try:
+            report=run_audit(remote)
+            st.success(f"Audit complete: stable={report['stable']}, errors={len(report['errors'])}, warnings={len(report['warnings'])}")
+            st.rerun()
+        except Exception as e:st.error(f'{type(e).__name__}: {e}')
 path=manual(ed);st.code('manuals/'+path.name,language=None)
 if not path.exists():
     up=st.file_uploader('Add original Siemens PDF',type=['pdf'],key=ed)
